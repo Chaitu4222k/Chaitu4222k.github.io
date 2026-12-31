@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Konduru Chaitanya — Full-Stack &amp; Applied AI Developer</title>
+  <meta name="description" content="Full-Stack Software Developer in Bengaluru (2+ yrs). Building React, Node.js, MongoDB applications and reliable LLM workflows that hold up past the prompt.">
+  <meta name="theme-color" content="#0F766E">
+  <link rel="canonical" href="https://chaitu4222k.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Konduru Chaitanya — Full-Stack &amp; Applied AI Developer">
+  <meta property="og:description" content="React, Node.js, MongoDB &amp; OpenAI clinical workflows. Interactive demos, deep engineering case studies, and a live zero-dependency IPO Risk Calculator.">
+  <meta property="og:url" content="https://chaitu4222k.github.io/">
+  <meta property="og:image" content="https://chaitu4222k.github.io/assets/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Konduru Chaitanya — Full-Stack &amp; Applied AI Developer">
+  <meta name="twitter:description" content="Full-stack web apps &amp; reliable LLM workflows from Bengaluru. Try interactive demos right on the page.">
+  <meta name="twitter:image" content="https://chaitu4222k.github.io/assets/og-card.png">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#work">Skip to projects</a>
+
+  <nav class="nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="brand" href="#top"><span class="brand-mark">KC</span>Konduru Chaitanya</a>
+      <div class="nav-links">
+        <a href="#work">Work</a>
+        <a href="#notes">Notes</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn" id="cmdBtn" type="button" aria-label="Open quick jump menu">Jump <kbd>⌘K</kbd></button>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle dark mode">Dark</button>
+        <a class="btn btn-primary btn-sm" href="resume/Konduru_Chaitanya_Resume.pdf" download>Resume</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="container">
+      <div class="eyebrow"><span class="dot-live" aria-hidden="true"></span> Bengaluru, India · Full-Stack &amp; Applied AI</div>
+      <h1>Building full-stack web apps &amp; <span class="accent">LLM workflows</span> that hold up past the prompt.</h1>
+      <p class="hero-lead">
+        Junior Software Developer (Acting Frontend Team Lead) at The Valor Solution with 2+ years owning React, Node.js, MongoDB, and OpenAI-integrated healthcare software end-to-end — focused on validation, domain logic, data persistence, and honest testing.
+      </p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="resume/Konduru_Chaitanya_Resume.pdf" download>Download Resume (PDF)</a>
+        <a class="btn btn-ghost" href="#work">Explore Projects &amp; Demos</a>
+        <button class="btn btn-ghost" type="button" id="copyEmailHero">Copy Email</button>
+      </div>
+
+      <div class="tldr-strip" aria-label="Quick highlights">
+        <div class="stat-card">
+          <div class="stat-val">2+ yrs</div>
+          <div class="stat-label">MERN + OpenAI Production</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">30/30</div>
+          <div class="stat-label">Primary Diagnosis Eval Set</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">41/41</div>
+          <div class="stat-label">GymCoach Validator Tests</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">8% → 0%</div>
+          <div class="stat-label">Darling Idle CPU Reduction</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="work">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Selected Work</div>
+            <h2>Projects with interactive demos &amp; case studies</h2>
+            <p class="section-sub">Play with the core engineering logic directly below, or open any case study for architecture diagrams, trade-offs, and debugging notes.</p>
+          </div>
+        </div>
+
+        <div class="projects-grid">
+          <!-- 1. Healthcare AI Platform (Sanitized Work) -->
+          <article class="project-card" id="healthcare">
+            <div class="project-info">
+              <div class="project-meta">
+                <span class="badge badge-teal">Production · Day Job</span>
+                <span class="badge">Private Employer Code</span>
+              </div>
+              <h3>Clinical AI Documentation Platform</h3>
+              <p>End-to-end ownership across frontend, backend, database, AI integration, prompts, and templates for a hospice &amp; home-health platform. Built a multi-stage <em>collect → validate → generate</em> pipeline and refactored Plan of Care diagnosis modeling from a boolean flag into a 3-state <code>diagnosisRole</code>.</p>
+              <div class="tech-row">
+                <span>React</span><span>Vite</span><span>MUI</span><span>Redux</span><span>Node.js</span><span>Express</span><span>TypeORM</span><span>MongoDB</span><span>OpenAI API</span>
+              </div>
+              <div class="project-actions">
+                <button class="btn btn-primary btn-sm" type="button" data-case="healthcare">Read case study →</button>
+              </div>
+            </div>
+            <div class="demo-pane">
+              <div class="demo-title"><span>Live Rule Explorer</span><span>diagnosisRole</span></div>
+              <p class="demo-note">Toggle synthetic clinical inputs to see how the 3-state role &amp; validation gate behaves (no real patient data):</p>
+              <div class="check-grid" id="hcToggles">
+                <button type="button" class="chip-toggle active" data-k="primary">Referring Diagnosis (CHF)</button>
+                <button type="button" class="chip-toggle active" data-k="mandatory">Required Fields Complete</button>
+                <button type="button" class="chip-toggle" data-k="treated">Treated Comorbidity</button>
+                <button type="button" class="chip-toggle" data-k="untreated">Untreated Comorbidity</button>
+                <button type="button" class="chip-toggle warn" data-k="denied">Denied Symptom ("no nausea")</button>
+              </div>
+              <div class="demo-output" id="hcOutput" aria-live="polite"></div>
+              <p class="demo-note">Evaluation sets recorded: 30/30 primary · 12/12 comorbidity · 4/4 blank scenarios.</p>
+            </div>
+          </article>
+
+          <!-- 2. GymCoach AI -->
+          <article class="project-card" id="gymcoach">
+            <div class="project-info">
+              <div class="project-meta">
+                <span class="badge badge-teal">Public GitHub Repo</span>
+                <span class="badge badge-amber">AI Coaching Planned</span>
+              </div>
+              <h3>GymCoach AI</h3>
+              <p>Decoupled full-stack fitness coaching monorepo with strict layered REST architecture (<code>Route → Validator → Auth → Controller → Service → Model</code>), JWT/bcrypt auth, 40+ seeded exercises, routine builder, workout logger, and progress analytics. Frontend &amp; backend core are built (enhancements &amp; live verification pending); AI engine is reserved behind formal HTTP 501 boundaries.</p>
+              <div class="tech-row">
+                <span>React 19</span><span>Vite</span><span>MUI v9</span><span>Express 5</span><span>MongoDB Atlas</span><span>Mongoose</span><span>node:test</span>
+              </div>
+              <div class="project-actions">
+                <button class="btn btn-primary btn-sm" type="button" data-case="gymcoach">Read case study →</button>
+                <a class="btn btn-ghost btn-sm" href="https://github.com/Chaitu4222k/gymcoach-ai" target="_blank" rel="noopener">View on GitHub</a>
+              </div>
+            </div>
+            <div class="demo-pane">
+              <div class="demo-title"><span>Live Split Recommender</span><span>Rule Engine</span></div>
+              <div class="input-row">
+                <div class="field">
+                  <label for="gcDays">Days / Week</label>
+                  <select id="gcDays">
+                    <option value="2">2 days</option>
+                    <option value="3">3 days</option>
+                    <option value="4" selected>4 days</option>
+                    <option value="5">5 days</option>
+                    <option value="6">6 days</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="gcGoal">Goal</label>
+                  <select id="gcGoal">
+                    <option value="muscle">Hypertrophy</option>
+                    <option value="strength">Strength</option>
+                    <option value="fatloss">Lean / Cut</option>
+                  </select>
+                </div>
+              </div>
+              <div class="demo-output" id="gcOutput" aria-live="polite"></div>
+              <p class="demo-note">Mirrors the deterministic backend recommender. 41/41 validator unit tests passing.</p>
+            </div>
+          </article>
+
+          <!-- 3. Darling / ThoughtForge -->
+          <article class="project-card" id="darling">
+            <div class="project-info">
+              <div class="project-meta">
+                <span class="badge">Private Repo</span>
+                <span class="badge badge-amber">AI-Directed Build</span>
+              </div>
+              <h3>Darling / ThoughtForge</h3>
+              <p>Local-first, privacy-hardened macOS voice assistant and task manager designed to avoid heavy Electron shells and leaking personal apps. Combines offline <code>whisper.cpp</code>, Gemini structured-JSON fallback, a loopback-only privacy firewall (<code>127.0.0.1</code>), and a native Swift <code>NSWindow</code>/<code>EventKit</code> bridge. I drove architecture, firewall rules, and manual QA; AI agents wrote the implementation code.</p>
+              <div class="tech-row">
+                <span>Node.js</span><span>Express 5</span><span>MongoDB</span><span>whisper.cpp</span><span>Gemini API</span><span>Swift / macOS</span>
+              </div>
+              <div class="project-actions">
+                <button class="btn btn-primary btn-sm" type="button" data-case="darling">Read case study →</button>
+              </div>
+            </div>
+            <div class="demo-pane">
+              <div class="demo-title"><span>Privacy Firewall Simulator</span><span>Local Router</span></div>
+              <input class="demo-input" id="drInput" type="text" value="Remind me to review PR tests at 5pm" aria-label="Test voice command against privacy firewall">
+              <div class="check-grid">
+                <button type="button" class="chip-toggle" data-prompt="Remind me to review PR tests at 5pm">Task</button>
+                <button type="button" class="chip-toggle" data-prompt="Did 4x8 shoulder press today">Workout Log</button>
+                <button type="button" class="chip-toggle warn" data-prompt="Read my WhatsApp messages">WhatsApp (Blocked)</button>
+                <button type="button" class="chip-toggle warn" data-prompt="Open ~/.ssh/id_rsa">SSH Key (Blocked)</button>
+              </div>
+              <div class="demo-output" id="drOutput" aria-live="polite"></div>
+              <p class="demo-note">Demonstrates the word-boundary parser fix &amp; dual-layer firewall. 18/18 tests passing.</p>
+            </div>
+          </article>
+
+          <!-- 4. IPO Risk & Exit Calculator (Real Live Tool!) -->
+          <article class="project-card" id="ipo-demo">
+            <div class="project-info">
+              <div class="project-meta">
+                <span class="badge badge-teal">Live Real Calculator</span>
+                <span class="badge">Zero Dependencies</span>
+              </div>
+              <h3>Indian Mainboard IPO Risk &amp; Exit Calculator</h3>
+              <p>Single-file offline web utility solving a real edge-case problem: recovering your principal <em>after</em> delivery charges and 20.8% STCG tax (which brokers don't deduct on sell day), plus NSE tick-rounded 4%/6% trailing stop-loss tables and a 100-point evaluator.</p>
+              <div class="tech-row">
+                <span>HTML5</span><span>CSS3</span><span>Vanilla JS</span><span>localStorage</span><span>9/9 Invariant Tests</span>
+              </div>
+              <div class="project-actions">
+                <a class="btn btn-primary btn-sm" href="ipo-demo.html" target="_blank" rel="noopener">Open Full 3-Tab Calculator ↗</a>
+                <button class="btn btn-ghost btn-sm" type="button" data-case="ipo">Read case study →</button>
+              </div>
+            </div>
+            <div class="demo-pane">
+              <div class="demo-title"><span>Live Tax-Safe Solver</span><span>20.8% STCG</span></div>
+              <div class="input-row">
+                <div class="field">
+                  <label for="ipQty">Shares</label>
+                  <input id="ipQty" type="number" min="1" step="1" value="35">
+                </div>
+                <div class="field">
+                  <label for="ipIssue">Issue ₹</label>
+                  <input id="ipIssue" type="number" min="1" step="1" value="425">
+                </div>
+                <div class="field">
+                  <label for="ipLive">Listing ₹</label>
+                  <input id="ipLive" type="number" min="1" step="1" value="522">
+                </div>
+              </div>
+              <div class="ipo-stats" id="ipStats" aria-live="polite"></div>
+              <p class="demo-note">Educational math only — not financial advice. Uses illustrative sample numbers &amp; Angel One-style delivery charge model.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="notes">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Engineering Notes</div>
+            <h2>Lessons from shipping &amp; debugging</h2>
+            <p class="section-sub">Three concise decisions that shaped how I build AI-integrated software.</p>
+          </div>
+        </div>
+        <div class="notes-grid">
+          <article class="note-card">
+            <div class="tag">LLM Workflows</div>
+            <h3>Why prompts alone failed Acute Issue Follow-up</h3>
+            <p>Instruction tweaks couldn't stop premature chat completion or missing mandatory clinical data. Splitting collection from generation and moving hard rules into frontend/backend logic made outputs predictable and testable.</p>
+          </article>
+          <article class="note-card">
+            <div class="tag">Data Modeling</div>
+            <h3>Replacing a boolean flag with a 3-state <code>diagnosisRole</code></h3>
+            <p>A single <code>isPrimaryDiagnosis</code> boolean collapsed secondary comorbidities and general care problems together. Moving to <code>"primary" | "secondary" | null</code> fixed ordering, marker persistence across edits, and explicit symptom denials.</p>
+          </article>
+          <article class="note-card">
+            <div class="tag">Systems &amp; QA</div>
+            <h3>Dropping macOS voice assistant CPU from 8.0% → 0.0%</h3>
+            <p>An always-listen restart race kept tearing down <code>AVAudioEngine</code>, flickering the mic indicator and bouncing the Dock. Adding a persistent RMS VAD gate, session-generation guards, and a native <code>NSWindow</code> eliminated both CPU drain and Chrome helper processes.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Experience &amp; Skills</div>
+            <h2>Career timeline</h2>
+          </div>
+        </div>
+        <div class="timeline">
+          <article class="role-card">
+            <div class="role-head">
+              <h3>The Valor Solution — Junior Software Developer</h3>
+              <span class="when">Oct 2024 – Present · Bengaluru, India</span>
+            </div>
+            <div class="role-sub">Acting Frontend Team Lead (3 frontend developers across parallel projects)</div>
+            <ul>
+              <li>Full end-to-end ownership of a hospice &amp; home-health AI platform across React, Vite, MUI, Redux, Node.js, Express, TypeORM, MongoDB, OpenAI APIs, prompts, and templates.</li>
+              <li>Built multi-stage clinical documentation workflows (7 context layers, mandatory-field validation, regeneration) and refactored Plan of Care diagnosis classification to <code>diagnosisRole</code>.</li>
+              <li>Shipped code-level Acute Issue Follow-up logic, revised a 17-story test documentation plan, debugged AI-chat vs. MongoDB persistence mismatches, and managed Jira delivery through staging and production.</li>
+            </ul>
+          </article>
+
+          <article class="role-card prev">
+            <div class="role-head">
+              <h3>NULLCLASS — Full-Stack Development Engineer (Intern)</h3>
+              <span class="when">May 2023 – Jul 2023 · India</span>
+            </div>
+            <ul>
+              <li>Built a StackOverflow-style Q&amp;A application with MongoDB, Express.js, React.js, and Node.js.</li>
+              <li>Added real-time chat functionality for live user troubleshooting and interaction.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="bento-stack" aria-label="Technical skills">
+          <div class="stack-box">
+            <h4>Languages</h4>
+            <p>JavaScript (ES6+), TypeScript, Python, Java, C++, C, HTML, CSS</p>
+          </div>
+          <div class="stack-box">
+            <h4>Frontend &amp; Backend</h4>
+            <p>React, Vite, Redux, Material UI, React Hook Form, Angular, Node.js, Express, REST APIs</p>
+          </div>
+          <div class="stack-box">
+            <h4>Data &amp; Databases</h4>
+            <p>MongoDB, MongoDB Atlas, Mongoose, TypeORM, SQL, NumPy, Pandas, SciPy</p>
+          </div>
+          <div class="stack-box">
+            <h4>AI &amp; LLM Workflows</h4>
+            <p>OpenAI / GPT APIs, Prompt Engineering, Context Construction, Output Validation, <code>whisper.cpp</code></p>
+          </div>
+          <div class="stack-box">
+            <h4>Tools &amp; Testing</h4>
+            <p>Git, GitHub PRs, Jira, Postman, MongoDB Compass, Node Test Runner, Manual/Regression QA</p>
+          </div>
+          <div class="stack-box">
+            <h4>Education</h4>
+            <p><strong>IIIT Tiruchirappalli</strong> · B.Tech CSE (Jul 2024) · CGPA 8.17/10 · HackerRank 5★ (C, C++, Python)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="container">
+      <div class="section-kicker">Get In Touch</div>
+      <h2>Let's build something reliable.</h2>
+      <p>Open to Full-Stack (React / Node.js) and Applied AI / LLM Application Developer roles in Bengaluru or remote.</p>
+      <div class="footer-links">
+        <button class="btn btn-primary" type="button" id="copyEmailFooter">Copy Email (konduruchaitanya99@gmail.com)</button>
+        <a class="btn btn-ghost" href="mailto:konduruchaitanya99@gmail.com">Send Mail</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/chaitanya-konduru-aa2926238/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-ghost" href="https://github.com/Chaitu4222k" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-ghost" href="resume/Konduru_Chaitanya_Resume.pdf" download>Resume PDF</a>
+      </div>
+      <div class="copyright">© 2026 Konduru Chaitanya · Zero-framework HTML, CSS &amp; Vanilla JS</div>
+    </div>
+  </footer>
+
+  <!-- Case Study Modal -->
+  <div class="modal-backdrop" id="caseModal" role="dialog" aria-modal="true" aria-labelledby="caseModalTitle">
+    <div class="modal">
+      <button class="modal-close" type="button" id="caseClose" aria-label="Close case study">&times;</button>
+      <div id="caseBody"></div>
+    </div>
+  </div>
+
+  <!-- Command Palette -->
+  <div class="modal-backdrop" id="cmdModal" role="dialog" aria-modal="true" aria-label="Quick jump palette">
+    <div class="modal cmd-modal">
+      <input class="cmd-search" id="cmdSearch" type="search" placeholder="Jump to project, action, or contact..." autocomplete="off">
+      <div class="cmd-list" id="cmdList"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Indian IPO Safe Calculator & Pro Evaluator</title>
+<style>
+  :root {
+    --bg: #f6f7fb;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #64748b;
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --green: #059669;
+    --green-soft: #ecfdf5;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --indigo: #4f46e5;
+    --indigo-soft: #eef2ff;
+    --radius: 14px;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 16px rgba(15, 23, 42, 0.04);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+  }
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 18px 16px 60px;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .brand h1 {
+    font-size: 21px;
+    margin: 0 0 2px;
+    letter-spacing: -0.02em;
+  }
+  .brand p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .badge-offline {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--green);
+    background: var(--green-soft);
+    border: 1px solid #a7f3d0;
+    padding: 5px 10px;
+    border-radius: 999px;
+  }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .tab-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab-btn:hover { border-color: #cbd5e1; background: #fafcff; }
+  .tab-btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .card h2 {
+    margin: 0 0 10px;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card h3 {
+    margin: 14px 0 8px;
+    font-size: 14px;
+    color: var(--text);
+  }
+  .preset-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+    align-items: center;
+  }
+  .preset-label { font-size: 12px; font-weight: 600; color: var(--muted); }
+  .chip-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .chip-btn:hover { background: var(--accent-soft); border-color: #bfdbfe; color: var(--accent); }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 12px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 14px;
+  }
+  .field label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 4px;
+  }
+  .field .hint {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .field input, .field select {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    background: #fff;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+  .field input:focus, .field select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+  }
+  .check-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    margin-bottom: 8px;
+    background: #fafbfc;
+    cursor: pointer;
+    font-size: 13px;
+  }
+  .check-row input { width: 16px; height: 16px; margin-top: 2px; cursor: pointer; accent-color: var(--accent); }
+  .check-row.danger { background: var(--red-soft); border-color: #fecaca; }
+  .check-row.done { opacity: 0.72; text-decoration: line-through; background: var(--green-soft); border-color: #a7f3d0; }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 10px;
+    margin: 12px 0;
+  }
+  .kpi {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 13px;
+    background: var(--surface-2);
+  }
+  .kpi .k-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .kpi .k-val { font-size: 20px; font-weight: 800; margin-top: 3px; font-variant-numeric: tabular-nums; }
+  .kpi .k-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .kpi.green { background: var(--green-soft); border-color: #a7f3d0; }
+  .kpi.green .k-val { color: #047857; }
+  .kpi.amber { background: var(--amber-soft); border-color: #fde68a; }
+  .kpi.amber .k-val { color: #92400e; }
+  .kpi.red { background: var(--red-soft); border-color: #fecaca; }
+  .kpi.red .k-val { color: #b91c1c; }
+  .kpi.indigo { background: var(--indigo-soft); border-color: #c7d2fe; }
+  .kpi.indigo .k-val { color: #3730a3; }
+  .alert {
+    padding: 11px 13px;
+    border-radius: 10px;
+    font-size: 13px;
+    margin: 10px 0;
+    border: 1px solid transparent;
+  }
+  .alert.green { background: var(--green-soft); border-color: #a7f3d0; color: #065f46; }
+  .alert.amber { background: var(--amber-soft); border-color: #fde68a; color: #92400e; }
+  .alert.red { background: var(--red-soft); border-color: #fecaca; color: #991b1b; }
+  .alert.blue { background: var(--accent-soft); border-color: #bfdbfe; color: #1e40af; }
+  .table-wrap { overflow-x: auto; margin-top: 8px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+  th, td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    white-space: nowrap;
+  }
+  th {
+    background: var(--surface-2);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #475569;
+  }
+  tr.highlight-row td { background: #eff6ff; font-weight: 600; }
+  tr.danger-row td { background: var(--red-soft); color: #991b1b; }
+  .pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .pill.green { background: #d1fae5; color: #065f46; }
+  .pill.amber { background: #fef3c7; color: #92400e; }
+  .pill.red { background: #fee2e2; color: #991b1b; }
+  .pill.blue { background: #dbeafe; color: #1e40af; }
+  .pill.gray { background: #e2e8f0; color: #334155; }
+  .btn {
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn:hover { background: #1d4ed8; }
+  .btn.secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+  .btn.secondary:hover { background: #e2e8f0; }
+  .btn.sm { padding: 6px 10px; font-size: 12px; }
+  .bar-row { margin-bottom: 8px; }
+  .bar-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; margin-bottom: 3px; }
+  .bar-track { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; background: var(--accent); transition: width 0.2s; }
+  .bar-fill.green { background: var(--green); }
+  .bar-fill.amber { background: #f59e0b; }
+  .bar-fill.red { background: var(--red); }
+  details {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    background: #fcfdff;
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 4px 0;
+  }
+  details p, details li { font-size: 13px; color: #334155; }
+  .rule-item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 9px 11px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    margin-bottom: 7px;
+    font-size: 13px;
+  }
+  .rule-item.pass { background: var(--green-soft); border-color: #a7f3d0; }
+  .rule-item.warn { background: var(--amber-soft); border-color: #fde68a; }
+  .rule-item.fail { background: var(--red-soft); border-color: #fecaca; }
+  .rule-item.neutral { background: var(--surface-2); }
+  .footer-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 24px;
+  }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+  .copy-status { font-size: 12px; color: var(--green); font-weight: 600; }
+  .sub-note { font-size: 12px; color: var(--muted); }
+  .mono { font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="brand">
+      <h1>Indian IPO Safe Calculator &amp; Pro Evaluator</h1>
+      <p>Built for capital-preservation discipline &bull; Exact tax &amp; Angel One / Zerodha / Groww charges &bull; Plain English</p>
+    </div>
+    <span class="badge-offline">Works 100% Offline</span>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="calc">1. Cash-Back &amp; Stop-Loss</button>
+    <button class="tab-btn" data-tab="eval">2. Pro 100-Point IPO Evaluator</button>
+    <button class="tab-btn" data-tab="plan">3. 5-Day Exit Planner &amp; Guide</button>
+  </nav>
+
+  <!-- ==================== TAB 1: CALCULATOR ==================== -->
+  <section id="tab-calc" class="tab-panel active">
+    <div class="card">
+      <h2>Quick Load Presets</h2>
+      <div class="preset-bar">
+        <span class="preset-label">Tap to load:</span>
+        <button class="chip-btn" onclick="loadCalcPreset('sampleLeader')">Sample Profitable Leader (35 @ ₹425)</button>
+        <button class="chip-btn" onclick="loadCalcPreset('anjali')">Anjali Labtech (27 @ ₹539)</button>
+        <button class="chip-btn" onclick="loadCalcPreset('oyo')">OYO / Oravel (1,153 @ ₹13)</button>
+        <button class="chip-btn" onclick="loadCalcPreset('atomberg')">Atomberg (118 @ ₹127)</button>
+      </div>
+
+      <div class="grid">
+        <div class="field">
+          <label>Stock Name</label>
+          <input id="c_name" type="text" value="Sample Mainboard IPO" />
+        </div>
+        <div class="field">
+          <label>Shares Allotted</label>
+          <input id="c_qty" type="number" min="1" step="1" value="35" />
+          <div class="hint">1 lot count (e.g. 35 shares)</div>
+        </div>
+        <div class="field">
+          <label>Issue Price (₹)</label>
+          <input id="c_issue" type="number" min="0.01" step="0.05" value="425" />
+          <div class="hint">Real price paid (NOT Face Value!)</div>
+        </div>
+        <div class="field">
+          <label>Current / Expected Price (₹)</label>
+          <input id="c_live" type="number" min="0.01" step="0.05" value="522" />
+          <div class="hint">Price you see on your broker app</div>
+        </div>
+        <div class="field">
+          <label>Broker Charges Profile</label>
+          <select id="c_broker" onchange="toggleCustomBroker()">
+            <option value="angel" selected>Angel One (0.1% min ₹5 max ₹20 + DP ₹23.60)</option>
+            <option value="zerodha">Zerodha (₹0 brokerage + DP ₹15.34)</option>
+            <option value="groww">Groww (₹0 brokerage + DP ₹19.47)</option>
+            <option value="custom">Custom Brokerage &amp; DP</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>STCG Tax Rate (%)</label>
+          <input id="c_tax" type="number" min="0" max="50" step="0.1" value="20.8" />
+          <div class="hint">India FY26-27 STCG: 20% + 4% cess = 20.8%</div>
+        </div>
+        <div class="field">
+          <label>Extra Safety Buffer (₹)</label>
+          <input id="c_buf" type="number" min="0" max="5000" step="5" value="25" />
+          <div class="hint">Covers rounding/tiny price slippage</div>
+        </div>
+        <div class="field">
+          <label>Trigger-to-Limit Gap (%)</label>
+          <input id="c_gap" type="number" min="0.1" max="5" step="0.1" value="0.9" />
+          <div class="hint">Gap so Stop-Loss actually executes fast</div>
+        </div>
+      </div>
+
+      <div id="customBrokerBox" class="grid" style="display:none; margin-top:12px;">
+        <div class="field">
+          <label>Custom Sell Brokerage (₹ flat/order)</label>
+          <input id="c_cbrok" type="number" min="0" step="1" value="0" />
+        </div>
+        <div class="field">
+          <label>Custom DP Charge incl. GST (₹/sell day)</label>
+          <input id="c_cdp" type="number" min="0" step="0.1" value="23.6" />
+        </div>
+      </div>
+
+      <div id="calcAlerts"></div>
+    </div>
+
+    <div class="card">
+      <h2>Instant Verdict at Current Price</h2>
+      <div class="kpi-grid" id="calcKpis"></div>
+      <div id="calcDetailNote"></div>
+
+      <details style="margin-top:10px;">
+        <summary>Show Exact Sell-Day Charge &amp; Tax Breakdown (Verify Every Rupee)</summary>
+        <div class="table-wrap" id="chargeBreakdown"></div>
+        <p class="sub-note" style="margin-top:8px;">
+          <strong>Important:</strong> Your broker does <em>not</em> deduct 20.8% STCG tax on sell day—you pay it later when filing your ITR / advance tax. This calculator automatically sets that tax money aside inside your cash-back count so your <strong>true post-tax money</strong> stays intact!
+        </p>
+      </details>
+
+      <div class="btn-row">
+        <button class="btn" onclick="copyPhoneSummary()">Copy Phone-Ready Table</button>
+        <span id="copyStatus" class="copy-status"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>4% (Tight) &amp; 6% (Wider) Trailing Stop-Loss Lookup Table</h2>
+      <p class="sub-note" style="margin:0 0 8px;">
+        <strong>How to read:</strong> Look at the row matching the live price on your app. Set <strong>Delivery / CNC</strong> &rarr; <strong>SL (Stop-Loss Limit)</strong> &rarr; enter <strong>Qty</strong>, <strong>Trigger</strong>, and <strong>Limit</strong>. Every row is mathematically verified so even at the worst-case <strong>Limit</strong> price, you recover <strong>100% of your invested money + all charges + tax set-aside + safety buffer</strong>.
+      </p>
+      <div class="table-wrap" id="slTableWrap"></div>
+      <div class="alert amber" style="margin-top:12px;">
+        <strong>Safety Warnings You Must Know:</strong>
+        <ul style="margin:6px 0 0; padding-left:18px;">
+          <li><strong>Gap-Down Risk:</strong> If a stock crashes past your <em>Limit</em> price in 1 second (e.g., hits Lower Circuit), the SL-Limit order stays pending until price returns. Always watch listing morning (10:00-10:30 AM) and check alerts.</li>
+          <li><strong>Do NOT place 2 Stop-Loss orders:</strong> When price climbs, open <strong>Orders &rarr; MODIFY</strong> to raise Trigger/Limit and reduce Qty.</li>
+          <li><strong>3:30 PM Daily Expiry:</strong> Normal SL orders cancel automatically at 3:30 PM. Re-place at <strong>9:15 AM</strong> next trading day (or use <strong>GTT</strong>).</li>
+          <li><strong>TPIN / OTP:</strong> Authorize shares via CDSL TPIN + OTP each trading morning (unless DDPI is enabled in your broker app).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: EVALUATOR ==================== -->
+  <section id="tab-eval" class="tab-panel">
+    <div class="card">
+      <h2>Load Real Example or Score a New IPO</h2>
+      <div class="preset-bar">
+        <span class="preset-label">Presets:</span>
+        <button class="chip-btn" onclick="loadEvalPreset('sampleLeader')">Sample Leader</button>
+        <button class="chip-btn" onclick="loadEvalPreset('anjali')">Anjali Labtech</button>
+        <button class="chip-btn" onclick="loadEvalPreset('oyo')">OYO / Oravel</button>
+        <button class="chip-btn" onclick="loadEvalPreset('atomberg')">Atomberg Tech</button>
+        <button class="chip-btn" onclick="loadEvalPreset('appl')">APPL Containers (Trap)</button>
+        <button class="chip-btn" onclick="loadEvalPreset('blank')">Clear / New IPO</button>
+      </div>
+
+      <div class="grid">
+        <div class="field">
+          <label>IPO Name</label>
+          <input id="e_name" type="text" value="Sample Mainboard IPO" />
+        </div>
+        <div class="field">
+          <label>Issue Price Upper Band (₹)</label>
+          <input id="e_price" type="number" min="1" step="1" value="425" />
+          <div class="hint">Face Value is ignored for profit math</div>
+        </div>
+        <div class="field">
+          <label>Lot Size (Shares)</label>
+          <input id="e_lot" type="number" min="1" step="1" value="35" />
+          <div id="e_lotCostHint" class="hint">1-lot cost: ₹14,875</div>
+        </div>
+        <div class="field">
+          <label>Board Type</label>
+          <select id="e_board">
+            <option value="main" selected>Mainboard (~₹14k-15k)</option>
+            <option value="sme">SME (Min ₹1 Lakh — Higher Risk!)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>Pillar 1: Valuation &amp; P/E vs. Rivals (20 pts)</h2>
+        <div class="grid">
+          <div class="field">
+            <label>IPO P/E Ratio</label>
+            <input id="e_pe" type="number" min="0" step="0.1" value="45.8" />
+            <div class="hint">Years of yearly profit = price</div>
+          </div>
+          <div class="field">
+            <label>Rivals' Avg P/E Ratio</label>
+            <input id="e_rpe" type="number" min="0" step="0.1" value="80" />
+            <div class="hint">e.g. Kingfisher ~80</div>
+          </div>
+        </div>
+        <label class="check-row" style="margin-top:8px;">
+          <input id="e_loss" type="checkbox" />
+          <span>Company made a <strong>net loss</strong> last full year (P/E is N/A)</span>
+        </label>
+        <div class="field">
+          <label>Profit Growth Speed (helps justify higher P/E)</label>
+          <select id="e_pgrowth">
+            <option value="fast">Fast (&gt;35% / year profit growth)</option>
+            <option value="good" selected>Steady (15%-35% / year)</option>
+            <option value="slow">Slow / Flat (0%-15%)</option>
+            <option value="fall">Falling / Negative growth</option>
+          </select>
+        </div>
+        <div id="peInsight" class="alert blue" style="margin-top:10px;"></div>
+      </div>
+
+      <div class="card">
+        <h2>Pillar 2 &amp; 3: Business &amp; Cash Quality (35 pts)</h2>
+        <div class="grid">
+          <div class="field">
+            <label>Business Moat / Brand (20 pts)</label>
+            <select id="e_moat">
+              <option value="19" selected>#1-#2 Leader / Famous Brand + Strong Tailwind</option>
+              <option value="14">Strong Niche Player / Good Growth</option>
+              <option value="9">Average / Crowded Industry</option>
+              <option value="3">Weak / Low-Margin Middleman Trader</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Debt Level</label>
+            <select id="e_debt">
+              <option value="5" selected>Debt-Free / Very Low Debt</option>
+              <option value="3">Moderate / Manageable Debt</option>
+              <option value="0">Heavy Debt Burden</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Operating Cash Flow vs. Profit</label>
+            <select id="e_ocf">
+              <option value="6" selected>Real Cash ≥ Profit (Healthy)</option>
+              <option value="3">Positive, slightly below Profit</option>
+              <option value="1">1-yr Negative (big raw-material buy)</option>
+              <option value="0">Negative Cash Flow 2+ Years (Red Flag!)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Margin Direction (Profit per ₹100 sold)</label>
+            <select id="e_margin">
+              <option value="4" selected>Rising / Strong (&gt;15%)</option>
+              <option value="2">Stable (5%-15%)</option>
+              <option value="0">Shrinking or Razor-Thin (&lt;4%)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>Pillar 4: Fresh Issue vs. OFS (15 pts)</h2>
+        <div class="grid">
+          <div class="field">
+            <label>Fresh Issue (%)</label>
+            <input id="e_fresh" type="number" min="0" max="100" step="1" value="0" />
+            <div id="e_ofsHint" class="hint">OFS (owners taking cash): 100%</div>
+          </div>
+          <div class="field">
+            <label>What is Fresh Issue Used For?</label>
+            <select id="e_purpose">
+              <option value="6">Paying off Debt / New Factory (Best)</option>
+              <option value="4">Mix of Growth + Working Capital</option>
+              <option value="1">Mostly General Corporate Purposes</option>
+              <option value="0" selected>N/A (100% OFS)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Who Is Selling in OFS?</label>
+            <select id="e_ofsType">
+              <option value="5" selected>Global Parent / Minor PE Trim (Quality Brand)</option>
+              <option value="3">Early VC Partial Exit</option>
+              <option value="0">Promoters Dumping Heavy Stake</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Pillar 5: All 5 Buyer Signals (15 pts)</h2>
+        <div class="grid">
+          <div class="field">
+            <label>VIP Anchor Investors</label>
+            <select id="e_anchor">
+              <option value="5" selected>Top Brands (SBI/HDFC/ICICI/BlackRock)</option>
+              <option value="3">Decent Domestic/FPI Mix</option>
+              <option value="1">Unknown / Weak / No Anchor</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>QIB Subscription (Ex-Anchor, x)</label>
+            <input id="e_qib" type="number" min="0" step="0.1" value="178" />
+          </div>
+          <div class="field">
+            <label>NII / HNI Subscription (x)</label>
+            <input id="e_nii" type="number" min="0" step="0.1" value="46.6" />
+          </div>
+          <div class="field">
+            <label>Retail Subscription (x)</label>
+            <input id="e_retail" type="number" min="0" step="0.1" value="7.84" />
+          </div>
+          <div class="field">
+            <label>Employee Quota Sub (x)</label>
+            <input id="e_emp" type="number" min="0" step="0.1" value="0" />
+          </div>
+          <div class="field">
+            <label style="margin-top:20px;">
+              <input id="e_noEmp" type="checkbox" checked style="width:16px;height:16px;" /> No employee quota offered
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>Pillar 6 &amp; 7: Post-Listing &amp; Optional GMP</h2>
+        <div class="grid">
+          <div class="field">
+            <label>Ticket Size / Retail Appeal</label>
+            <select id="e_ticket">
+              <option value="3" selected>Very Accessible (₹10-₹500, famous brand)</option>
+              <option value="2">Normal Mainboard</option>
+              <option value="1">High share price (&gt;₹1,000) / Unknown</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Market Mood (Nifty / Midcap)</label>
+            <select id="e_mkt">
+              <option value="3" selected>Bullish / Steady</option>
+              <option value="2">Sideways / Mixed</option>
+              <option value="0">Falling / High Fear</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Optional GMP (%) — Tie-Breaker Only</label>
+            <input id="e_gmp" type="number" min="-50" max="200" step="0.5" value="22" />
+            <div class="hint">SEBI PR 75/2026 bars regulated promotion; max ±5 pts</div>
+          </div>
+          <div class="field">
+            <label style="margin-top:20px;">
+              <input id="e_useGmp" type="checkbox" checked style="width:16px;height:16px;" /> Include GMP (±5 pts max)
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Red-Flag Penalties (0 to -25 pts)</h2>
+        <label class="check-row danger"><input id="rf_fraud" type="checkbox" /> <span><strong>Auditor warning / Fraud / Governance flag</strong> (HARD AVOID)</span></label>
+        <label class="check-row danger"><input id="rf_crash" type="checkbox" /> <span><strong>Revenue or Profit crashed &gt;25% YoY</strong></span></label>
+        <label class="check-row"><input id="rf_probe" type="checkbox" /> <span>Active CCI / GST / major legal probe (-6)</span></label>
+        <label class="check-row"><input id="rf_conc" type="checkbox" /> <span>Heavy reliance on few clients / 1 region (-4)</span></label>
+        <label class="check-row"><input id="rf_window" type="checkbox" /> <span>Sudden pre-IPO profit jump / related-party deals (-5)</span></label>
+        <label class="check-row"><input id="rf_pledge" type="checkbox" /> <span>Promoter shares pledged / high contingent liability (-4)</span></label>
+      </div>
+    </div>
+
+    <div class="card" id="evalResultCard">
+      <h2>100-Point Pro Verdict</h2>
+      <div id="evalVerdictBanner"></div>
+      <div class="kpi-grid" id="evalKpis"></div>
+      <div id="evalBars" style="margin:12px 0;"></div>
+      <h3>Override Matrix Check</h3>
+      <div id="evalOverrides"></div>
+      <h3>All 5 Buyer IF &rarr; THEN Rules (Applied Automatically)</h3>
+      <div id="evalBuyerRules"></div>
+      <div class="btn-row">
+        <button class="btn" onclick="sendToCalc()">Send Lot to Cash-Back Calculator &rarr;</button>
+        <button class="btn secondary" onclick="saveEvalSnapshot()">Save to Comparison Table</button>
+        <button class="btn secondary sm" onclick="clearSavedEvals()">Clear Saved</button>
+      </div>
+      <div id="savedEvalsWrap" style="margin-top:14px;"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: 5-DAY PLANNER & GUIDE ==================== -->
+  <section id="tab-plan" class="tab-panel">
+    <div class="card">
+      <h2>Listing Day 1-5 &amp; Anchor Lock-In Date Calculator</h2>
+      <div class="grid">
+        <div class="field">
+          <label>Stock Name</label>
+          <input id="p_name" type="text" value="Sample Mainboard IPO" />
+        </div>
+        <div class="field">
+          <label>Listing Date (Day 1)</label>
+          <input id="p_date" type="date" value="2026-12-24" />
+        </div>
+      </div>
+      <p class="sub-note" style="margin:6px 0 0;">Skips Sat/Sun weekends automatically. Verify national exchange holidays (e.g. Dec 25 Christmas, Republic Day, etc.)!</p>
+      <div class="table-wrap" id="planDatesWrap" style="margin-top:10px;"></div>
+    </div>
+
+    <div class="card">
+      <h2>Daily Action Checklist (Saved on This Device)</h2>
+      <div id="checklistWrap"></div>
+      <div class="btn-row">
+        <button class="btn secondary sm" onclick="resetChecklist()">Reset All Checkboxes</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Plain-English Mini-Guide (Beginner Cheat Sheet)</h2>
+      <details open>
+        <summary>1. Face Value vs. Issue Price vs. Listing Price</summary>
+        <p><strong>Face Value</strong> (e.g. ₹1) is just an old legal stamp—ignore it when calculating profit! <strong>Issue Price</strong> (e.g. ₹13 or ₹425) is the <em>real</em> price you paid. <strong>Listing Price</strong> is what it opens at on the stock exchange. Profit = <code>Sell Price − Issue Price</code>.</p>
+      </details>
+      <details>
+        <summary>2. P/E Ratio (Tea-Stall Rule)</summary>
+        <p><strong>P/E = Share Price ÷ Yearly Profit per 1 Share.</strong> Think: "How many years of today's profit pays back the price?" Same profit at <strong>P/E 46</strong> is much cheaper than <strong>P/E 80</strong>. Never judge cheapness by the rupee price tag (a ₹13 share can be expensive if profit is tiny!).</p>
+      </details>
+      <details>
+        <summary>3. Fresh Issue vs. OFS (Offer for Sale)</summary>
+        <p><strong>Fresh Issue</strong> = money goes <em>inside</em> the business (factories, paying off loans). <strong>OFS</strong> = old owners take the cash home (company gets ₹0). 100% OFS is OK <em>only</em> for debt-free, profitable, famous brands at a fair/cheap P/E.</p>
+      </details>
+      <details>
+        <summary>4. Profit vs. Operating Cash Flow</summary>
+        <p><strong>Profit</strong> is on paper (even if customers haven't paid yet). <strong>Operating Cash Flow</strong> is real cash that entered the bank. Profit rising while cash stays negative 2+ years = huge red flag!</p>
+      </details>
+      <details>
+        <summary>5. The 5 Types of Buyers</summary>
+        <p><strong>Anchors</strong> (VIPs invited 1 day early; locked for 30 &amp; 90 days) &bull; <strong>QIB</strong> (big funds with research teams) &bull; <strong>NII / HNI</strong> (rich ₹2L+ bidders—many use short-term loans and sell fast on Day 1-2!) &bull; <strong>Retail</strong> (us; tells you lottery odds) &bull; <strong>Employees</strong> (company insiders—high bidding = hidden green flag!).</p>
+      </details>
+      <details>
+        <summary>6. Order Types (Limit, SL, Trailing SL, GTT)</summary>
+        <ul>
+          <li><strong>Market Order:</strong> Sells right now at any price—<em>avoid at 10 AM listing</em>.</li>
+          <li><strong>Limit Order:</strong> Sells only at your typed price or better—<em>safe</em>.</li>
+          <li><strong>Stop-Loss Limit (SL):</strong> Safety airbag. <em>Trigger</em> wakes the order; <em>Limit</em> is the lowest price you accept.</li>
+          <li><strong>Trailing Stop-Loss:</strong> Slide Trigger UP (4% tight or 6% wider) as the price climbs—never slide it down!</li>
+          <li><strong>GTT:</strong> Works like Stop-Loss, except it doesn't erase at 3:30 PM (stays alive up to 1 year).</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <p class="footer-note">
+    Educational decision-support tool &bull; Verify live prices, NSE/BSE holidays, and statutory tax rules before placing real orders &bull; Zero data leaves your browser.
+  </p>
+</div>
+
+<script>
+// ==================== UTILITIES ====================
+function $(id) { return document.getElementById(id); }
+function roundToTick(val, mode = 'floor') {
+  const tick = val < 1 ? 0.01 : 0.05;
+  const scaled = val / tick;
+  const rounded = mode === 'ceil' ? Math.ceil(scaled - 1e-9) : mode === 'round' ? Math.round(scaled) : Math.floor(scaled + 1e-9);
+  return Math.max(tick, Number((rounded * tick).toFixed(2)));
+}
+function fmtINR(num, decimals = 0) {
+  if (!Number.isFinite(num)) return '—';
+  const sign = num < 0 ? '-' : '';
+  return sign + '₹' + Math.abs(num).toLocaleString('en-IN', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+}
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
+}
+
+// ==================== TABS ====================
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    $('tab-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+// ==================== EXACT BROKER SELL CHARGE ENGINE ====================
+function getBrokerSellCharges(sellValue, broker, customBrok, customDp) {
+  if (sellValue <= 0) {
+    return { brokerage: 0, stt: 0, exchange: 0, sebi: 0, gstOnTrading: 0, dpInclGst: 0, total: 0 };
+  }
+  let brokerage = 0;
+  let dpInclGst = 23.60; // Angel One default: ₹20 + 18% GST
+  if (broker === 'angel') {
+    brokerage = Math.min(20, Math.max(5, sellValue * 0.001));
+    dpInclGst = 23.60;
+  } else if (broker === 'zerodha') {
+    brokerage = 0;
+    dpInclGst = 15.34; // ₹13 + 18% GST (male/standard CDSL conservative)
+  } else if (broker === 'groww') {
+    brokerage = 0;
+    dpInclGst = 19.47; // ₹16.50 + 18% GST conservative
+  } else {
+    brokerage = Math.max(0, customBrok);
+    dpInclGst = Math.max(0, customDp);
+  }
+  // Conservative STT (0.1% rounded up to nearest ₹1 on equity delivery sell)
+  const stt = Math.ceil(sellValue * 0.001 - 1e-9);
+  // Conservative exchange txn charge (BSE max 0.00375%; NSE is 0.00297%)
+  const exchange = sellValue * 0.0000375;
+  // SEBI turnover fee: ₹10 per crore
+  const sebi = sellValue * 0.000001;
+  // GST 18% on brokerage + exchange + sebi (DP GST already included above)
+  const gstOnTrading = (brokerage + exchange + sebi) * 0.18;
+  const total = brokerage + stt + exchange + sebi + gstOnTrading + dpInclGst;
+  return { brokerage, stt, exchange, sebi, gstOnTrading, dpInclGst, total };
+}
+
+function calcSellOutcome(qty, sellPrice, issuePrice, taxRatePct, broker, customBrok, customDp) {
+  const sellValue = qty * sellPrice;
+  const costBasis = qty * issuePrice;
+  const grossProfit = sellValue - costBasis;
+  const charges = getBrokerSellCharges(sellValue, broker, customBrok, customDp);
+  // STCG tax ONLY on positive profit (never negative tax on loss!)
+  const tax = grossProfit > 0 ? grossProfit * (taxRatePct / 100) : 0;
+  const netBeforeTax = sellValue - charges.total;
+  const netAfterTax = sellValue - charges.total - tax;
+  return { qty, sellPrice, sellValue, costBasis, grossProfit, charges, tax, netBeforeTax, netAfterTax };
+}
+
+function findMinSharesToRecover(totalShares, issuePrice, execPrice, targetNet, taxRatePct, broker, customBrok, customDp) {
+  for (let q = 1; q <= totalShares; q++) {
+    const out = calcSellOutcome(q, execPrice, issuePrice, taxRatePct, broker, customBrok, customDp);
+    if (out.netAfterTax + 1e-6 >= targetNet) {
+      return { sufficient: true, qty: q, freeShares: totalShares - q, outcome: out };
+    }
+  }
+  const allOut = calcSellOutcome(totalShares, execPrice, issuePrice, taxRatePct, broker, customBrok, customDp);
+  return { sufficient: false, qty: totalShares, freeShares: 0, shortfall: targetNet - allOut.netAfterTax, outcome: allOut };
+}
+
+function findBreakevenPrice(totalShares, issuePrice, targetNet, taxRatePct, broker, customBrok, customDp) {
+  let lo = issuePrice;
+  let hi = issuePrice * 2 + 50;
+  for (let i = 0; i < 60; i++) {
+    const mid = (lo + hi) / 2;
+    const out = calcSellOutcome(totalShares, mid, issuePrice, taxRatePct, broker, customBrok, customDp);
+    if (out.netAfterTax >= targetNet) hi = mid; else lo = mid;
+  }
+  return roundToTick(hi, 'ceil');
+}
+
+function computeSlLevels(livePrice, pctDrop, gapPct) {
+  const trigger = roundToTick(livePrice * (1 - pctDrop / 100), 'floor');
+  // Minimum sensible Trigger-to-Limit gap so SL-Limit executes cleanly during fast swings
+  const rawGap = Math.max(livePrice * (gapPct / 100), livePrice < 30 ? 0.15 : livePrice < 150 ? 0.5 : livePrice < 600 ? 3 : 5);
+  let limit = roundToTick(trigger - rawGap, 'floor');
+  // Invariant: limit must always be strictly below trigger (if possible) and > 0
+  if (limit >= trigger) limit = roundToTick(Math.max(0.05, trigger - (trigger < 1 ? 0.01 : 0.05)), 'floor');
+  if (limit <= 0) limit = 0.05;
+  return { trigger, limit };
+}
+
+// ==================== TAB 1 RENDER ====================
+let lastPhoneSummary = '';
+
+function toggleCustomBroker() {
+  $('customBrokerBox').style.display = $('c_broker').value === 'custom' ? 'grid' : 'none';
+  renderCalc();
+}
+
+function loadCalcPreset(key) {
+  const presets = {
+    sampleLeader: { name: 'Sample Mainboard IPO', qty: 35, issue: 425, live: 522 },
+    anjali:    { name: 'Anjali Labtech',  qty: 27, issue: 539, live: 810 },
+    oyo:       { name: 'OYO (Oravel)',    qty: 1153, issue: 13, live: 15.20 },
+    atomberg:  { name: 'Atomberg Tech',   qty: 118, issue: 127, live: 178 }
+  };
+  const p = presets[key];
+  if (!p) return;
+  $('c_name').value = p.name;
+  $('c_qty').value = p.qty;
+  $('c_issue').value = p.issue;
+  $('c_live').value = p.live;
+  renderCalc();
+}
+
+function renderCalc() {
+  const name = $('c_name').value.trim() || 'IPO Stock';
+  const totalShares = Math.floor(Number($('c_qty').value));
+  const issuePrice = Number($('c_issue').value);
+  const livePrice = Number($('c_live').value);
+  const broker = $('c_broker').value;
+  const taxRate = Number($('c_tax').value);
+  const buffer = Math.max(0, Number($('c_buf').value) || 0);
+  const gapPct = Math.min(5, Math.max(0.1, Number($('c_gap').value) || 0.9));
+  const customBrok = Number($('c_cbrok').value) || 0;
+  const customDp = Number($('c_cdp').value) || 0;
+
+  const alertsEl = $('calcAlerts');
+  if (!Number.isFinite(totalShares) || totalShares < 1 || !Number.isFinite(issuePrice) || issuePrice <= 0 || !Number.isFinite(livePrice) || livePrice <= 0 || !Number.isFinite(taxRate) || taxRate < 0 || taxRate > 60) {
+    alertsEl.innerHTML = '<div class="alert red"><strong>Invalid Input:</strong> Shares must be ≥ 1, prices must be &gt; ₹0, and tax must be 0%-60%.</div>';
+    $('calcKpis').innerHTML = '';
+    $('slTableWrap').innerHTML = '';
+    $('chargeBreakdown').innerHTML = '';
+    $('calcDetailNote').innerHTML = '';
+    return;
+  }
+
+  const invested = totalShares * issuePrice;
+  const targetNet = invested + buffer;
+  const currentTotalVal = totalShares * livePrice;
+  const breakevenNoBuf = findBreakevenPrice(totalShares, issuePrice, invested, taxRate, broker, customBrok, customDp);
+  const breakevenWithBuf = findBreakevenPrice(totalShares, issuePrice, targetNet, taxRate, broker, customBrok, customDp);
+  const res = findMinSharesToRecover(totalShares, issuePrice, livePrice, targetNet, taxRate, broker, customBrok, customDp);
+  const allNow = calcSellOutcome(totalShares, livePrice, issuePrice, taxRate, broker, customBrok, customDp);
+  const allGainPct = ((livePrice - issuePrice) / issuePrice) * 100;
+
+  let alertHtml = '';
+  if (totalShares === 1) {
+    alertHtml += '<div class="alert amber"><strong>1-Share Lot Note:</strong> You cannot split 1 share into "Free Shares"—you must either sell all 1 share or hold with a Stop-Loss.</div>';
+  }
+  if (livePrice <= issuePrice) {
+    alertHtml += `<div class="alert red"><strong>Loss / Flat Zone (${allGainPct.toFixed(1)}%):</strong> Selling all ${totalShares} shares at ${fmtINR(livePrice, 2)} gives <strong>${fmtINR(allNow.netAfterTax, 2)}</strong> (a net loss of <strong>${fmtINR(allNow.netAfterTax - invested, 2)}</strong> after ${fmtINR(allNow.charges.total, 2)} charges; STCG tax is ₹0 on a loss). Minimum price to truly break even: <strong>${fmtINR(breakevenNoBuf, 2)}</strong>.</div>`;
+  } else if (!res.sufficient) {
+    alertHtml += `<div class="alert amber"><strong>Tiny Gain — Charges Eat Part of Profit:</strong> Even selling <strong>all ${totalShares} shares</strong> at ${fmtINR(livePrice, 2)} leaves <strong>${fmtINR(res.outcome.netAfterTax, 2)}</strong> (${fmtINR(targetNet - res.outcome.netAfterTax, 2)} short of invested + ${fmtINR(buffer)} buffer). True breakeven (no buffer): <strong>${fmtINR(breakevenNoBuf, 2)}</strong> | with buffer: <strong>${fmtINR(breakevenWithBuf, 2)}</strong>.</div>`;
+  } else {
+    alertHtml += `<div class="alert green"><strong>Safe Profit Zone (+${allGainPct.toFixed(1)}%):</strong> Selling <strong>${res.qty} shares</strong> at ${fmtINR(livePrice, 2)} brings <strong>${fmtINR(res.outcome.netAfterTax, 2)}</strong> net back after tax &amp; charges, leaving <strong>${res.freeShares} FREE shares</strong> worth <strong>${fmtINR(res.freeShares * livePrice)}</strong>!</div>`;
+  }
+  alertsEl.innerHTML = alertHtml;
+
+  const freeVal = res.freeShares * livePrice;
+  $('calcKpis').innerHTML = `
+    <div class="kpi">
+      <div class="k-label">Invested Principal</div>
+      <div class="k-val">${fmtINR(invested, 2)}</div>
+      <div class="k-sub">${totalShares} shares @ ${fmtINR(issuePrice, 2)}</div>
+    </div>
+    <div class="kpi ${livePrice >= issuePrice ? 'green' : 'red'}">
+      <div class="k-label">Total Value Now</div>
+      <div class="k-val">${fmtINR(currentTotalVal)}</div>
+      <div class="k-sub">${allGainPct >= 0 ? '+' : ''}${allGainPct.toFixed(1)}% vs issue price</div>
+    </div>
+    <div class="kpi ${res.sufficient ? 'amber' : 'red'}">
+      <div class="k-label">Sell Now (1 Order)</div>
+      <div class="k-val">${res.qty} shares</div>
+      <div class="k-sub">${res.sufficient ? 'Net back: ' + fmtINR(res.outcome.netAfterTax) : 'Short: ' + fmtINR(res.shortfall)}</div>
+    </div>
+    <div class="kpi indigo">
+      <div class="k-label">FREE Shares Kept</div>
+      <div class="k-val">${res.freeShares} shares</div>
+      <div class="k-sub">Worth ${fmtINR(freeVal)} at ₹0 risk</div>
+    </div>
+  `;
+
+  $('calcDetailNote').innerHTML = `<p class="sub-note" style="margin:6px 0 0;"><strong>True Breakeven Price:</strong> ${fmtINR(breakevenNoBuf, 2)}/share (covers ₹${allNow.charges.total.toFixed(0)} sell charges) &bull; If you sell all ${totalShares} shares right now at ${fmtINR(livePrice, 2)}, total net profit after tax &amp; charges = <strong>${fmtINR(allNow.netAfterTax - invested, 2)}</strong>.</p>`;
+
+  const o = res.outcome;
+  $('chargeBreakdown').innerHTML = `
+    <table>
+      <tr><th>Line Item (for selling ${o.qty} shares @ ${fmtINR(o.sellPrice, 2)})</th><th>Amount</th></tr>
+      <tr><td>Gross Sale Value (${o.qty} × ${fmtINR(o.sellPrice, 2)})</td><td>${fmtINR(o.sellValue, 2)}</td></tr>
+      <tr><td>Less: Brokerage (${escapeHtml(broker.toUpperCase())})</td><td>-${fmtINR(o.charges.brokerage, 2)}</td></tr>
+      <tr><td>Less: STT (0.1% rounded up conservatively)</td><td>-${fmtINR(o.charges.stt, 2)}</td></tr>
+      <tr><td>Less: Exchange Txn (0.00375% max) + SEBI (₹10/Cr)</td><td>-${fmtINR(o.charges.exchange + o.charges.sebi, 2)}</td></tr>
+      <tr><td>Less: GST (18% on brokerage + txn + SEBI)</td><td>-${fmtINR(o.charges.gstOnTrading, 2)}</td></tr>
+      <tr><td>Less: DP Charge incl. GST (flat/scrip/day)</td><td>-${fmtINR(o.charges.dpInclGst, 2)}</td></tr>
+      <tr class="highlight-row"><td><strong>Actual Cash Paid by Broker to Your App</strong></td><td><strong>${fmtINR(o.netBeforeTax, 2)}</strong></td></tr>
+      <tr><td>Set Aside: STCG Tax (${taxRate}% of ${fmtINR(Math.max(0, o.grossProfit), 2)} profit)</td><td>-${fmtINR(o.tax, 2)}</td></tr>
+      <tr class="highlight-row"><td><strong>True Post-Tax Money Back (Target ≥ ${fmtINR(targetNet, 2)})</strong></td><td><strong>${fmtINR(o.netAfterTax, 2)}</strong></td></tr>
+    </table>
+  `;
+
+  // Generate dynamic price rows around livePrice (safe for ₹13 stocks AND ₹800 stocks!)
+  const multipliers = [0.90, 0.96, 1.00, 1.06, 1.12, 1.20];
+  const priceSet = new Set();
+  multipliers.forEach(m => {
+    const p = roundToTick(Math.max(issuePrice * 1.04, livePrice * m), 'round');
+    if (p > 0) priceSet.add(p);
+  });
+  priceSet.add(roundToTick(livePrice, 'round'));
+  const prices = Array.from(priceSet).sort((a, b) => a - b);
+
+  const fmtCell = (price, pct) => {
+    const { trigger, limit } = computeSlLevels(price, pct, gapPct);
+    const r = findMinSharesToRecover(totalShares, issuePrice, limit, targetNet, taxRate, broker, customBrok, customDp);
+    if (!r.sufficient) {
+      return `<strong>ALL ${totalShares}</strong> | ${fmtINR(trigger, trigger<30?2:0)} | ${fmtINR(limit, limit<30?2:0)} <br><span class="sub-note" style="color:#b91c1c;">Net ${fmtINR(r.outcome.netAfterTax)} (${fmtINR(-r.shortfall)} short)</span>`;
+    }
+    return `<strong>${r.qty}</strong> | Trig ${fmtINR(trigger, trigger<30?2:0)} | Lim ${fmtINR(limit, limit<30?2:0)} <span class="pill green">${r.freeShares} free</span><br><span class="sub-note">Worst-case net: ${fmtINR(r.outcome.netAfterTax)}</span>`;
+  };
+
+  let rows = '';
+  prices.forEach(p => {
+    const gainPct = ((p - issuePrice) / issuePrice) * 100;
+    const isLive = Math.abs(p - roundToTick(livePrice, 'round')) < 0.01;
+    rows += `<tr class="${isLive ? 'highlight-row' : ''}">
+      <td><strong>${fmtINR(p, p < 30 ? 2 : 0)}</strong> ${isLive ? '<span class="pill blue">NOW</span>' : ''}<br><span class="sub-note">${gainPct >= 0 ? '+' : ''}${gainPct.toFixed(1)}%</span></td>
+      <td>${fmtCell(p, 4)}</td>
+      <td>${fmtCell(p, 6)}</td>
+    </tr>`;
+  });
+
+  // Red loss-protection row
+  const redTrig = roundToTick(issuePrice * 0.94, 'floor');
+  const redLim = roundToTick(Math.max(0.05, redTrig - Math.max(issuePrice * 0.01, issuePrice < 30 ? 0.15 : 3)), 'floor');
+  const redOut = calcSellOutcome(totalShares, redLim, issuePrice, taxRate, broker, customBrok, customDp);
+  rows += `<tr class="danger-row">
+    <td><strong>≤ ${fmtINR(issuePrice, issuePrice<30?2:0)}</strong><br><span class="sub-note">Weak / Red Open</span></td>
+    <td colspan="2"><strong>SELL ALL ${totalShares}</strong> | Trig <strong>${fmtINR(redTrig, redTrig<30?2:0)}</strong> | Lim <strong>${fmtINR(redLim, redLim<30?2:0)}</strong> &mdash; Caps worst-case loss near <strong>${fmtINR(redOut.netAfterTax - invested)}</strong> (caps downside risk)</td>
+  </tr>`;
+
+  $('slTableWrap').innerHTML = `
+    <table>
+      <tr>
+        <th>Live Price</th>
+        <th>4% Tight SL (Qty | Trig | Lim)</th>
+        <th>6% Wider SL (Qty | Trig | Lim)</th>
+      </tr>
+      ${rows}
+    </table>
+  `;
+
+  // Build phone-ready plain text summary
+  const textLines = [
+    `${name} (${totalShares} shares @ ${fmtINR(issuePrice, 2)} = ${fmtINR(invested)})`,
+    `Broker: ${broker.toUpperCase()} | Tax set-aside: ${taxRate}% | Buffer: ${fmtINR(buffer)}`,
+    `Breakeven: ${fmtINR(breakevenNoBuf, 2)}/sh`,
+    `---`,
+    `PRICE -> 4% SL | 6% SL`
+  ];
+  prices.forEach(p => {
+    const s4 = computeSlLevels(p, 4, gapPct);
+    const r4 = findMinSharesToRecover(totalShares, issuePrice, s4.limit, targetNet, taxRate, broker, customBrok, customDp);
+    const s6 = computeSlLevels(p, 6, gapPct);
+    const r6 = findMinSharesToRecover(totalShares, issuePrice, s6.limit, targetNet, taxRate, broker, customBrok, customDp);
+    const dec = p < 30 ? 2 : 0;
+    textLines.push(`${fmtINR(p,dec)} -> 4%: Qty ${r4.qty} T:${s4.trigger} L:${s4.limit} (${r4.freeShares} free) | 6%: Qty ${r6.qty} T:${s6.trigger} L:${s6.limit} (${r6.freeShares} free)`);
+  });
+  textLines.push(`Red open <=${fmtINR(issuePrice,2)} -> ALL ${totalShares} T:${redTrig} L:${redLim}`);
+  textLines.push(`Rules: Delivery/CNC | MODIFY existing SL | Only move UP | TPIN before 9:45 AM`);
+  lastPhoneSummary = textLines.join('\n');
+}
+
+function copyPhoneSummary() {
+  if (!lastPhoneSummary) return;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(lastPhoneSummary).then(() => {
+      $('copyStatus').textContent = 'Copied! Paste into WhatsApp or Notes.';
+      setTimeout(() => $('copyStatus').textContent = '', 3000);
+    }).catch(() => fallbackCopy());
+  } else fallbackCopy();
+}
+function fallbackCopy() {
+  const ta = document.createElement('textarea');
+  ta.value = lastPhoneSummary;
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand('copy');
+  document.body.removeChild(ta);
+  $('copyStatus').textContent = 'Copied! Paste into WhatsApp or Notes.';
+  setTimeout(() => $('copyStatus').textContent = '', 3000);
+}
+
+['c_name','c_qty','c_issue','c_live','c_broker','c_tax','c_buf','c_gap','c_cbrok','c_cdp'].forEach(id => {
+  $(id).addEventListener('input', renderCalc);
+  $(id).addEventListener('change', renderCalc);
+});
+
+// ==================== TAB 2: PRO 100-POINT EVALUATOR ====================
+const evalPresets = {
+  sampleLeader: { name:'Sample Mainboard IPO', price:425, lot:35, board:'main', pe:45.8, rpe:80, loss:false, pgrowth:'good', moat:'19', debt:'5', ocf:'6', margin:'4', fresh:0, purpose:'0', ofsType:'5', anchor:'5', qib:178, nii:46.6, retail:7.84, emp:0, noEmp:true, ticket:'3', mkt:'3', gmp:22, useGmp:true, rf_fraud:false, rf_crash:false, rf_probe:false, rf_conc:false, rf_window:false, rf_pledge:false },
+  anjali:    { name:'Anjali Labtech',  price:539, lot:27, board:'main', pe:44.8, rpe:45, loss:false, pgrowth:'fast', moat:'14', debt:'3', ocf:'3', margin:'4', fresh:84, purpose:'6', ofsType:'3', anchor:'3', qib:226, nii:121, retail:25.2, emp:0, noEmp:true, ticket:'2', mkt:'3', gmp:50, useGmp:true, rf_fraud:false, rf_crash:false, rf_probe:false, rf_conc:true, rf_window:false, rf_pledge:false },
+  oyo:       { name:'OYO (Oravel)',    price:13,  lot:1153, board:'main', pe:19.1, rpe:50, loss:false, pgrowth:'fast', moat:'19', debt:'3', ocf:'3', margin:'2', fresh:100, purpose:'6', ofsType:'5', anchor:'3', qib:1.28, nii:0.74, retail:2.64, emp:13.11, noEmp:false, ticket:'3', mkt:'2', gmp:2, useGmp:true, rf_fraud:false, rf_crash:false, rf_probe:false, rf_conc:false, rf_window:false, rf_pledge:false },
+  atomberg:  { name:'Atomberg Tech',   price:127, lot:118, board:'main', pe:0, rpe:60, loss:true, pgrowth:'fast', moat:'19', debt:'3', ocf:'0', margin:'0', fresh:32, purpose:'6', ofsType:'3', anchor:'3', qib:28.5, nii:84.6, retail:52.3, emp:1.5, noEmp:false, ticket:'3', mkt:'3', gmp:41, useGmp:true, rf_fraud:false, rf_crash:false, rf_probe:false, rf_conc:true, rf_window:false, rf_pledge:true },
+  appl:      { name:'APPL Containers', price:819, lot:18, board:'main', pe:77.8, rpe:40, loss:false, pgrowth:'fall', moat:'9', debt:'3', ocf:'3', margin:'2', fresh:33, purpose:'4', ofsType:'0', anchor:'3', qib:10.71, nii:0.71, retail:1.04, emp:0, noEmp:true, ticket:'1', mkt:'2', gmp:3.5, useGmp:true, rf_fraud:false, rf_crash:true, rf_probe:false, rf_conc:true, rf_window:false, rf_pledge:false },
+  blank:     { name:'New IPO', price:100, lot:150, board:'main', pe:25, rpe:35, loss:false, pgrowth:'good', moat:'14', debt:'3', ocf:'3', margin:'2', fresh:70, purpose:'6', ofsType:'3', anchor:'3', qib:1, nii:1, retail:1, emp:0, noEmp:true, ticket:'2', mkt:'2', gmp:0, useGmp:false, rf_fraud:false, rf_crash:false, rf_probe:false, rf_conc:false, rf_window:false, rf_pledge:false }
+};
+
+function loadEvalPreset(key) {
+  const p = evalPresets[key];
+  if (!p) return;
+  $('e_name').value = p.name; $('e_price').value = p.price; $('e_lot').value = p.lot; $('e_board').value = p.board;
+  $('e_pe').value = p.pe; $('e_rpe').value = p.rpe; $('e_loss').checked = p.loss; $('e_pgrowth').value = p.pgrowth;
+  $('e_moat').value = p.moat; $('e_debt').value = p.debt; $('e_ocf').value = p.ocf; $('e_margin').value = p.margin;
+  $('e_fresh').value = p.fresh; $('e_purpose').value = p.purpose; $('e_ofsType').value = p.ofsType;
+  $('e_anchor').value = p.anchor; $('e_qib').value = p.qib; $('e_nii').value = p.nii; $('e_retail').value = p.retail;
+  $('e_emp').value = p.emp; $('e_noEmp').checked = p.noEmp;
+  $('e_ticket').value = p.ticket; $('e_mkt').value = p.mkt; $('e_gmp').value = p.gmp; $('e_useGmp').checked = p.useGmp;
+  ['rf_fraud','rf_crash','rf_probe','rf_conc','rf_window','rf_pledge'].forEach(k => $(k).checked = !!p[k]);
+  renderEval();
+}
+
+let lastEvalSummary = null;
+
+function renderEval() {
+  const name = $('e_name').value.trim() || 'IPO';
+  const price = Math.max(0.01, Number($('e_price').value) || 0);
+  const lot = Math.max(1, Math.floor(Number($('e_lot').value) || 1));
+  const lotCost = price * lot;
+  const board = $('e_board').value;
+  $('e_lotCostHint').innerHTML = `1-lot cost: <strong>${fmtINR(lotCost)}</strong>${board === 'sme' ? ' <span style="color:#b91c1c;">(SME = high risk — larger lot size!)</span>' : ''}`;
+
+  const isLoss = $('e_loss').checked;
+  const pe = Number($('e_pe').value) || 0;
+  const rpe = Number($('e_rpe').value) || 0;
+  const pgrowth = $('e_pgrowth').value;
+
+  // Pillar 1: Valuation (20 pts)
+  let valScore = 8;
+  let peLabel = 'Fair';
+  let peClass = 'blue';
+  if (isLoss || pe <= 0) {
+    valScore = pgrowth === 'fast' ? 8 : 3;
+    peLabel = 'Loss-Making (P/E N/A)';
+    peClass = 'amber';
+    $('peInsight').className = 'alert amber';
+    $('peInsight').innerHTML = `<strong>P/E Comparison:</strong> IPO lost money last year (<strong>N/A</strong>) vs. rivals at <strong>${rpe > 0 ? rpe + 'x' : 'N/A'}</strong>. Higher risk — requires strong category leadership or QIB backing to override.`;
+  } else if (rpe > 0) {
+    const ratio = pe / rpe;
+    const diffPct = Math.round((ratio - 1) * 100);
+    if (ratio <= 0.70) { valScore = 20; peLabel = 'Very Cheap'; peClass = 'green'; }
+    else if (ratio <= 0.90) { valScore = 17; peLabel = 'Cheap'; peClass = 'green'; }
+    else if (ratio <= 1.12) { valScore = 12; peLabel = 'Fair'; peClass = 'blue'; }
+    else if (ratio <= 1.40) { valScore = pgrowth === 'fast' ? 11 : 6; peLabel = pgrowth === 'fast' ? 'Pricey (Fast Growth)' : 'Expensive'; peClass = 'amber'; }
+    else { valScore = pgrowth === 'fast' ? 7 : 2; peLabel = 'Very Expensive'; peClass = 'red'; }
+    $('peInsight').className = 'alert ' + (peClass === 'green' ? 'green' : peClass === 'red' ? 'red' : peClass === 'amber' ? 'amber' : 'blue');
+    $('peInsight').innerHTML = `<strong>P/E Comparison:</strong> IPO <strong>${pe}x</strong> vs. Rivals <strong>${rpe}x</strong> &rarr; <strong>${diffPct >= 0 ? '+' + diffPct + '% pricier' : Math.abs(diffPct) + '% cheaper'}</strong> (${peLabel}).`;
+  } else {
+    valScore = pe < 25 ? 14 : pe < 45 ? 10 : 5;
+    peLabel = 'No Rival P/E Entered';
+    $('peInsight').className = 'alert blue';
+    $('peInsight').innerHTML = `IPO P/E is <strong>${pe}x</strong>. Add rivals' average P/E for a complete cheap/expensive check.`;
+  }
+
+  // Pillar 2: Moat (20 pts)
+  const moatScore = Number($('e_moat').value);
+
+  // Pillar 3: Financial & Cash Quality (15 pts)
+  const finScore = Number($('e_debt').value) + Number($('e_ocf').value) + Number($('e_margin').value);
+
+  // Pillar 4: Issue Structure (15 pts)
+  const freshPct = Math.min(100, Math.max(0, Number($('e_fresh').value) || 0));
+  const ofsPct = 100 - freshPct;
+  $('e_ofsHint').textContent = `OFS (owners taking cash): ${ofsPct}%`;
+  const freshPts = freshPct >= 75 ? 4 : freshPct >= 45 ? 3 : freshPct >= 15 ? 2 : 0;
+  const purposePts = freshPct === 0 ? 0 : Number($('e_purpose').value);
+  const ofsPts = Number($('e_ofsType').value);
+  // Allow top quality 100% OFS (brand global parent, debt-free, cheap P/E) to score fairly instead of unfairly getting 0
+  const structScore = Math.min(15, freshPts + purposePts + ofsPts + (freshPct === 0 && ofsPts === 5 ? 6 : 0));
+
+  // Pillar 5: Smart-Money & Insider Signal (15 pts)
+  const anchorPts = Number($('e_anchor').value);
+  const qib = Math.max(0, Number($('e_qib').value) || 0);
+  const nii = Math.max(0, Number($('e_nii').value) || 0);
+  const retail = Math.max(0, Number($('e_retail').value) || 0);
+  const noEmp = $('e_noEmp').checked;
+  const emp = noEmp ? 0 : Math.max(0, Number($('e_emp').value) || 0);
+  const qibPts = qib >= 20 ? 7 : qib >= 10 ? 6 : qib >= 3 ? 4 : qib >= 1 ? 2 : 0;
+  const empPts = noEmp ? 2 : (emp >= 5 ? 3 : emp >= 2 ? 2 : emp >= 0.5 ? 1 : 0);
+  const smartScore = Math.min(15, anchorPts + qibPts + empPts);
+
+  // Pillar 6: Post-Listing Mechanics & Allotment EV (10 pts)
+  const ticketPts = Number($('e_ticket').value);
+  const mktPts = Number($('e_mkt').value);
+  const allotOdds = retail <= 1 ? 100 : Math.min(100, 100 / retail);
+  const oddsPts = allotOdds >= 25 ? 4 : allotOdds >= 10 ? 3 : allotOdds >= 4 ? 2 : 1;
+  const mechScore = Math.min(10, ticketPts + mktPts + oddsPts);
+
+  // Pillar 7: Optional GMP (±5 pts tie-breaker)
+  const useGmp = $('e_useGmp').checked;
+  const gmp = Number($('e_gmp').value) || 0;
+  let gmpPts = 0;
+  if (useGmp) {
+    if (gmp >= 25) gmpPts = 5;
+    else if (gmp >= 15) gmpPts = 3;
+    else if (gmp >= 8) gmpPts = 1;
+    else if (gmp < 0) gmpPts = -5;
+    else gmpPts = 0;
+  }
+
+  // Red flags
+  const rfFraud = $('rf_fraud').checked;
+  const rfCrash = $('rf_crash').checked;
+  let penalty = 0;
+  if (rfFraud) penalty -= 25;
+  if (rfCrash) penalty -= 12;
+  if ($('rf_probe').checked) penalty -= 6;
+  if ($('rf_conc').checked) penalty -= 4;
+  if ($('rf_window').checked) penalty -= 5;
+  if ($('rf_pledge').checked) penalty -= 4;
+  penalty = Math.max(-25, penalty);
+
+  const rawTotal = valScore + moatScore + finScore + structScore + smartScore + mechScore + gmpPts + penalty;
+  const totalScore = Math.max(0, Math.min(100, rawTotal));
+
+  // Override Matrix Checks
+  const overrides = [];
+  let hardAvoidReason = null;
+  if (rfFraud) hardAvoidReason = 'Auditor warning / Fraud / Governance red flag — NEVER override.';
+  else if (rfCrash && ofsPct >= 50 && (isLoss || (rpe > 0 && pe / rpe >= 1.35))) {
+    hardAvoidReason = 'Crashing revenue/profit + high OFS + expensive P/E — classic trap (APPL-style). NEVER override.';
+  } else if (Number($('e_ocf').value) === 0 && !isLoss && moatScore < 19) {
+    hardAvoidReason = 'Negative operating cash flow for 2+ years while showing paper profit — dangerous!';
+  }
+
+  if (gmp < 10 && qib < 5 && rpe > 0 && pe / rpe <= 0.75 && freshPct >= 75 && Number($('e_purpose').value) === 6 && (!noEmp && emp >= 5 || anchorPts === 5)) {
+    overrides.push({ type: 'pass', text: 'OVERRIDE ACTIVE (OYO Rule): Low GMP/modest QIB overridden by deep P/E discount + high Fresh Issue for debt/capex + strong Insider/Anchor backing.' });
+  }
+  if (isLoss && moatScore >= 19 && qib >= 10) {
+    overrides.push({ type: 'warn', text: 'OVERRIDE ACTIVE (Atomberg Rule): Last-year loss overridden by #1-#2 brand leadership + strong QIB (10x+). Strict Day 1-5 Stop-Loss required!' });
+  }
+  if (ofsPct >= 65 && Number($('e_debt').value) === 5 && !isLoss && rpe > 0 && pe / rpe <= 1.0 && anchorPts === 5) {
+    overrides.push({ type: 'pass', text: 'OVERRIDE ACTIVE (Quality OFS Override): High/100% OFS overridden by debt-free profitable leader + fair/cheap P/E + top-tier VIP Anchors.' });
+  }
+  if (board === 'sme') {
+    overrides.push({ type: 'fail', text: 'SME CAPITAL WARNING: Even under SEBI\'s Dec 2026 ₹1L rule, 1 SME lot risks ~6.7x more than Mainboard (~₹15k). High downside risk vs Mainboard (~₹15k lot).' });
+  }
+
+  // All 5 Buyer IF -> THEN Rules (ALWAYS evaluated strictly!)
+  const buyerRules = [
+    (anchorPts === 5 && qib >= 10)
+      ? { cls: 'pass', icon: '✅', title: 'Rule 1 — Anchor + QIB Confidence:', text: `Top VIP Anchors + strong QIB (${qib}x) = heavy professional backing & listing support.` }
+      : { cls: 'neutral', icon: 'ℹ️', title: 'Rule 1 — Anchor + QIB Confidence:', text: `Currently QIB ${qib}x (watch Day 3 at 2 PM for 10x+ surge & check anchor names).` },
+
+    (qib >= 10 && (rfCrash || (!isLoss && rpe > 0 && pe / rpe >= 1.4)))
+      ? { cls: 'fail', icon: '🚨', title: 'Rule 2 — NO Blind QIB Following:', text: `STOP! QIB is ${qib}x, BUT profit crashed or P/E (${pe}x vs ${rpe}x) is wildly expensive. Small IPOs only need 1-2 funds to hit 10x!` }
+      : { cls: 'pass', icon: '✅', title: 'Rule 2 — NO Blind QIB Following:', text: 'Fundamentals/P/E checked alongside QIB (no trap conflict triggered).' },
+
+    noEmp
+      ? { cls: 'neutral', icon: 'ℹ️', title: 'Rule 3 — Employee Insider Signal:', text: 'No employee quota offered in this IPO.' }
+      : (emp >= 3
+        ? { cls: 'pass', icon: '🔥', title: 'Rule 3 — Employee Insider Signal:', text: `Staff bid ${emp}x! Hidden green flag — insiders think the price is attractive.` }
+        : { cls: 'neutral', icon: 'ℹ️', title: 'Rule 3 — Employee Insider Signal:', text: `Staff bid ${emp}x (moderate/low insider enthusiasm).` }),
+
+    (nii >= 50 && qib < 5)
+      ? { cls: 'warn', icon: '⚠️', title: 'Rule 4 — NII/HNI Loan-Unwind Risk:', text: `High NII (${nii}x) with weak QIB (${qib}x)! Leveraged HNIs may dump fast on Day 1-2 to pay loan interest.` }
+      : (nii >= 50
+        ? { cls: 'warn', icon: '⚠️', title: 'Rule 4 — NII/HNI Watch:', text: `High NII (${nii}x) — strong QIB helps, still expect sharp Day 1-2 swings from borrowed money.` }
+        : { cls: 'pass', icon: '✅', title: 'Rule 4 — NII/HNI Loan-Unwind Risk:', text: `NII (${nii}x) is calm — low forced loan-selling risk.` }),
+
+    (retail >= 30)
+      ? { cls: 'warn', icon: '🎲', title: 'Rule 5 — Retail Allotment Odds:', text: `Retail is ${retail}x &rarr; ~${allotOdds.toFixed(1)}% chance (~1 in ${Math.round(retail)}). Pure lottery!` }
+      : { cls: 'pass', icon: '🎯', title: 'Rule 5 — Retail Allotment Odds:', text: `Retail is ${retail}x &rarr; ~${allotOdds.toFixed(0)}% chance per PAN (much better odds to actually win!).` }
+  ];
+
+  // Verdict band
+  let verdict, vClass, vDesc;
+  if (hardAvoidReason) {
+    verdict = 'HARD AVOID (Red-Flag Block)'; vClass = 'red'; vDesc = hardAvoidReason;
+  } else if (totalScore >= 75) {
+    verdict = 'STRONG APPLY (Check Day 3, 2 PM)'; vClass = 'green'; vDesc = 'Clears multi-factor pro checks with strong reward vs. risk.';
+  } else if (totalScore >= 60) {
+    verdict = 'SELECTIVE APPLY (Day 3, 2 PM + Override)'; vClass = 'amber'; vDesc = 'Decent setup — apply 1 lot only if Day 3 QIB/fundamentals hold & use strict Stop-Loss.';
+  } else if (totalScore >= 45) {
+    verdict = 'WATCH / SKIP'; vClass = 'amber'; vDesc = 'Mixed signals — better to keep capital in a liquid / sweep fund.';
+  } else {
+    verdict = 'HARD AVOID'; vClass = 'red'; vDesc = 'Weak score — too risky for capital preservation.';
+  }
+
+  $('evalVerdictBanner').innerHTML = `<div class="alert ${vClass}" style="font-size:15px;"><strong>${verdict}</strong> &mdash; Score: <strong>${totalScore} / 100</strong><br><span style="font-size:13px;">${vDesc}</span></div>`;
+
+  const estExpGain = (useGmp && gmp > 0) ? (lotCost * (gmp / 100) * 0.792 - 60) : 0;
+  const ev = estExpGain * (allotOdds / 100);
+  $('evalKpis').innerHTML = `
+    <div class="kpi ${vClass}"><div class="k-label">Final Score</div><div class="k-val">${totalScore} / 100</div><div class="k-sub">Penalty: ${penalty} pts</div></div>
+    <div class="kpi ${peClass === 'gray' ? '' : peClass}"><div class="k-label">P/E vs Rivals</div><div class="k-val">${isLoss ? 'N/A' : pe + 'x'}</div><div class="k-sub">Rivals: ${rpe > 0 ? rpe + 'x' : '—'} (${peLabel})</div></div>
+    <div class="kpi indigo"><div class="k-label">Allotment Odds</div><div class="k-val">~${allotOdds >= 10 ? allotOdds.toFixed(0) : allotOdds.toFixed(1)}%</div><div class="k-sub">Retail ${retail}x &bull; ${fmtINR(lotCost)}/lot</div></div>
+    <div class="kpi"><div class="k-label">Est. EV (Per Bid)</div><div class="k-val">${useGmp ? fmtINR(ev) : '—'}</div><div class="k-sub">${useGmp ? `Odds × ~${fmtINR(estExpGain)} net` : 'GMP off (optional)'}</div></div>
+  `;
+
+  const bars = [
+    ['Valuation Gap (P/E)', valScore, 20],
+    ['Business Moat & Sector', moatScore, 20],
+    ['Financial & Cash Quality', finScore, 15],
+    ['Fresh vs. OFS Structure', structScore, 15],
+    ['Smart-Money & Insider', smartScore, 15],
+    ['Post-Listing & Odds', mechScore, 10]
+  ];
+  $('evalBars').innerHTML = bars.map(([lbl, sc, mx]) => {
+    const pct = Math.max(0, Math.min(100, (sc / mx) * 100));
+    const cls = pct >= 70 ? 'green' : pct >= 45 ? 'amber' : 'red';
+    return `<div class="bar-row"><div class="bar-head"><span>${lbl}</span><span>${sc} / ${mx}</span></div><div class="bar-track"><div class="bar-fill ${cls}" style="width:${pct}%"></div></div></div>`;
+  }).join('') + `<div class="sub-note">Optional GMP tie-breaker: <strong>${gmpPts >= 0 ? '+' + gmpPts : gmpPts} pts</strong> &bull; Red-flag penalty: <strong>${penalty} pts</strong></div>`;
+
+  $('evalOverrides').innerHTML = overrides.length
+    ? overrides.map(o => `<div class="rule-item ${o.type}">${o.text}</div>`).join('')
+    : '<div class="rule-item neutral">No special overrides triggered — standard 100-point score applies.</div>';
+
+  $('evalBuyerRules').innerHTML = buyerRules.map(r => `<div class="rule-item ${r.cls}"><span>${r.icon}</span><div><strong>${r.title}</strong> ${r.text}</div></div>`).join('');
+
+  lastEvalSummary = { name, price, lot, lotCost, score: totalScore, verdict, peLabel, pe: isLoss ? 'N/A' : pe + 'x', rpe: rpe > 0 ? rpe + 'x' : '—', freshPct, qib, retail, odds: allotOdds.toFixed(1) + '%' };
+  renderSavedEvals();
+}
+
+function sendToCalc() {
+  if (!lastEvalSummary) return;
+  $('c_name').value = lastEvalSummary.name;
+  $('c_qty').value = lastEvalSummary.lot;
+  $('c_issue').value = lastEvalSummary.price;
+  const gmp = Number($('e_gmp').value) || 0;
+  $('c_live').value = roundToTick(lastEvalSummary.price * (1 + Math.max(0.05, gmp / 100)), 'round');
+  renderCalc();
+  document.querySelector('.tab-btn[data-tab="calc"]').click();
+}
+
+function getSavedEvals() {
+  try { return JSON.parse(localStorage.getItem('ipo_saved_evals') || '[]'); } catch { return []; }
+}
+function saveEvalSnapshot() {
+  if (!lastEvalSummary) return;
+  const list = getSavedEvals().filter(x => x.name !== lastEvalSummary.name);
+  list.unshift({ ...lastEvalSummary, savedAt: new Date().toLocaleDateString('en-IN') });
+  localStorage.setItem('ipo_saved_evals', JSON.stringify(list.slice(0, 12)));
+  renderSavedEvals();
+}
+function clearSavedEvals() {
+  localStorage.removeItem('ipo_saved_evals');
+  renderSavedEvals();
+}
+function renderSavedEvals() {
+  const list = getSavedEvals();
+  if (!list.length) { $('savedEvalsWrap').innerHTML = ''; return; }
+  $('savedEvalsWrap').innerHTML = `<h3>Saved Comparison</h3><div class="table-wrap"><table>
+    <tr><th>IPO</th><th>Score</th><th>P/E vs Rivals</th><th>Fresh%</th><th>QIB | Retail</th><th>Odds</th><th>Verdict</th></tr>
+    ${list.map(x => `<tr><td><strong>${escapeHtml(x.name)}</strong><br><span class="sub-note">${fmtINR(x.lotCost)}</span></td><td><strong>${x.score}/100</strong></td><td>${x.pe} / ${x.rpe}</td><td>${x.freshPct}%</td><td>${x.qib}x | ${x.retail}x</td><td>${x.odds}</td><td>${escapeHtml(x.verdict)}</td></tr>`).join('')}
+  </table></div>`;
+}
+
+['e_name','e_price','e_lot','e_board','e_pe','e_rpe','e_loss','e_pgrowth','e_moat','e_debt','e_ocf','e_margin','e_fresh','e_purpose','e_ofsType','e_anchor','e_qib','e_nii','e_retail','e_emp','e_noEmp','e_ticket','e_mkt','e_gmp','e_useGmp','rf_fraud','rf_crash','rf_probe','rf_conc','rf_window','rf_pledge'].forEach(id => {
+  $(id).addEventListener('input', renderEval);
+  $(id).addEventListener('change', renderEval);
+});
+
+// ==================== TAB 3: 5-DAY PLANNER ====================
+function addTradingDays(dateStr, tradingDaysToAdd) {
+  const d = new Date(dateStr + 'T00:00:00');
+  if (isNaN(d)) return null;
+  let added = 0;
+  while (added < tradingDaysToAdd) {
+    d.setDate(d.getDate() + 1);
+    const day = d.getDay();
+    if (day !== 0 && day !== 6) added++;
+  }
+  return d;
+}
+function addCalendarDays(dateStr, days) {
+  const d = new Date(dateStr + 'T00:00:00');
+  if (isNaN(d)) return null;
+  d.setDate(d.getDate() + days);
+  return d;
+}
+function fmtDate(d) {
+  return d ? d.toLocaleDateString('en-IN', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' }) : '—';
+}
+
+function renderPlanDates() {
+  const ds = $('p_date').value;
+  if (!ds) return;
+  const rows = [
+    ['Day 1 (Listing Day — 10:00 AM)', addTradingDays(ds, 0), 'Pre-open 9:00-9:45 AM; set 4% or 6% Trailing SL using Delivery/CNC'],
+    ['Day 2 (9:15 AM)', addTradingDays(ds, 1), 'HNI loan-unwind day! Watch VWAP & re-set SL if normal SL expired at 3:30 PM'],
+    ['Day 3 (9:15 AM)', addTradingDays(ds, 2), 'Mid-window check: pull principal if stalling; trail up if rising'],
+    ['Day 4 (9:15 AM)', addTradingDays(ds, 3), 'Start preparing exit if momentum cooled'],
+    ['Day 5 — HARD DEADLINE (3:15 PM)', addTradingDays(ds, 4), 'Recover ₹15k principal back to your safe reserve (or cut red loss!)'],
+    ['Day 30 Anchor Lock-In Cliff', addCalendarDays(ds, 30), '50% of VIP anchor shares unlock — expect possible dip on free shares'],
+    ['Day 90 Anchor Lock-In Cliff', addCalendarDays(ds, 90), 'Remaining 50% of anchor shares unlock — review free shares long-term']
+  ];
+  $('planDatesWrap').innerHTML = `<table>
+    <tr><th>Milestone</th><th>Estimated Date</th><th>What To Do</th></tr>
+    ${rows.map((r, i) => `<tr class="${i === 4 ? 'highlight-row' : i >= 5 ? 'danger-row' : ''}"><td><strong>${r[0]}</strong></td><td>${fmtDate(r[1])}</td><td style="white-space:normal;">${r[2]}</td></tr>`).join('')}
+  </table>`;
+}
+
+const checklistItems = [
+  'Before 9:45 AM (Day 1): Complete CDSL TPIN + OTP authorization in Angel One',
+  '9:00-9:45 AM: Check Pre-Open discovery price (avoid blind Market Orders at 10:00 AM)',
+  'Confirm order type is Delivery / CNC (never Intraday)',
+  'Use Limit or SL (Stop-Loss Limit) — enter exact Qty, Trigger, and Limit from Tab 1',
+  'When price rises: MODIFY existing SL order (never place a 2nd duplicate sell!)',
+  'Sell principal chunk in 1 single order (avoids paying ₹23.60 DP charge twice)',
+  '3:30 PM check: Normal SL cancels automatically — re-place next morning at 9:15 AM (or use GTT)',
+  'Day 5 EOD: Principal safely recovered; only FREE shares remain!'
+];
+
+function getCheckState() {
+  try { return JSON.parse(localStorage.getItem('ipo_checklist_v1') || '{}'); } catch { return {}; }
+}
+function renderChecklist() {
+  const st = getCheckState();
+  $('checklistWrap').innerHTML = checklistItems.map((txt, i) => `
+    <label class="check-row ${st[i] ? 'done' : ''}">
+      <input type="checkbox" ${st[i] ? 'checked' : ''} onchange="toggleCheck(${i}, this.checked)" />
+      <span>${txt}</span>
+    </label>
+  `).join('');
+}
+function toggleCheck(i, val) {
+  const st = getCheckState();
+  st[i] = val;
+  localStorage.setItem('ipo_checklist_v1', JSON.stringify(st));
+  renderChecklist();
+}
+function resetChecklist() {
+  localStorage.removeItem('ipo_checklist_v1');
+  renderChecklist();
+}
+$('p_date').addEventListener('change', renderPlanDates);
+$('p_name').addEventListener('input', renderPlanDates);
+
+// ==================== INIT ====================
+renderCalc();
+renderEval();
+renderPlanDates();
+renderChecklist();
+</script>
+</body>
+</html>
