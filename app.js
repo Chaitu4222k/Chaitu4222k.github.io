@@ -36,32 +36,64 @@
   $('#copyEmailHero').addEventListener('click', copyEmail);
   $('#copyEmailFooter').addEventListener('click', copyEmail);
 
-  // 1. Clinical AI Rule Explorer
-  const hcState = { primary: true, mandatory: true, treated: false, untreated: false, denied: false };
-  function renderHc() {
-    const lines = [];
-    if (!hcState.mandatory) {
-      lines.push('<span class="err">BLOCKED:</span> Mandatory clinical fields missing — generation halted; assistant requests missing info.');
-    } else {
-      lines.push('<span class="ok">GATE OPEN:</span> All mandatory fields present → note generation allowed.');
+  // 1. Multi-Layer Prompt Pipeline Inspector (conceptual & sanitized)
+  const PIPE_STAGES = {
+    intake: {
+      title: '1 · Conversational Intake & Template Selection',
+      summary: 'Collects visit details through guided Q&A tailored to the selected note category, subcategory, and document template — asking follow-up questions until required sections are covered.',
+      layer: 'Global rules prompt + category template schema',
+      persists: 'Message-by-message AI chat log + state variables in MongoDB',
+      risk: 'Prevents premature generation and lets sessions resume cleanly across reloads.'
+    },
+    history: {
+      title: '2 · Scoped Historical Review',
+      summary: 'Retrieves relevant prior saved notes and uploaded documents for longitudinal context — including evolving care plans where problems, goals, and interventions carry across visits.',
+      layer: 'Historical review prompt + DB retrieval query',
+      persists: 'Structured historical summary snapshot linked to the session',
+      risk: 'Avoids blindly stuffing unrelated documents or stale visit facts into the prompt.'
+    },
+    extract: {
+      title: '3 · Structured Data Extraction',
+      summary: 'Extracts required facts from conversational input and historical context, mapping each piece of data into the exact section expected by the target document structure.',
+      layer: 'Data extraction prompt + section-mapping rules',
+      persists: 'Normalized section-keyed extraction state in MongoDB',
+      risk: 'Stops details entered earlier in chat from disappearing inside the final output.'
+    },
+    flags: {
+      title: '4 · Hybrid Deterministic Flags & Validation',
+      summary: 'While prompt rules cover nuance and tone, critical workflow transitions cannot rely on instructions alone. Application code sets explicit state flags so the LLM receives clear signals to follow.',
+      layer: 'Backend/frontend validation + boolean/state markers + prompt contract',
+      persists: 'Validated workflow flags alongside conversation state',
+      risk: 'Reduces instruction drift, skipped mandatory rules, and edit/regeneration bugs.'
+    },
+    generate: {
+      title: '5 · Final Generation, Save & Outbound Sync API',
+      summary: 'Assembles the finalized note or updated care plan under global rules and templates, saves it as the source of truth, and exposes an outbound API for a separate downstream sync service to forward into the client system.',
+      layer: 'Final note generation prompt + Express/TypeORM save & handoff APIs',
+      persists: 'Final saved document (separate from raw chat history)',
+      risk: 'Keeps chat state vs. persisted record clean and isolates external client integration.'
     }
-    const roles = [];
-    if (hcState.primary) roles.push('{ item: "CHF (cardiovascular)", diagnosisRole: "primary" }');
-    if (hcState.treated) roles.push('{ item: "Treated comorbidity", diagnosisRole: "secondary" }');
-    if (hcState.untreated) roles.push('{ item: "Untreated comorbidity", diagnosisRole: null /* kept in description */ }');
-    if (hcState.denied) roles.push('<span class="warn">GUARD:</span> "denies nausea" excluded from positive symptoms.');
-    if (!roles.length) roles.push('{ diagnosisRole: null }');
-    $('#hcOutput').innerHTML = lines.join('<br>') + '<br><br>' + roles.join('<br>');
+  };
+  function renderPipe(stageKey) {
+    const s = PIPE_STAGES[stageKey];
+    if (!s) return;
+    $('#pipeOutput').innerHTML =
+      `<div style="font-weight:700;margin-bottom:4px;">${s.title}</div>` +
+      `<div style="font-family:var(--font-body);font-size:0.82rem;color:var(--ink-muted);margin-bottom:6px;">${s.summary}</div>` +
+      `<div class="pipe-grid">` +
+        `<div class="pipe-cell"><strong>Prompt / Code Layer</strong>${s.layer}</div>` +
+        `<div class="pipe-cell"><strong>Persisted State</strong>${s.persists}</div>` +
+      `</div>` +
+      `<div style="margin-top:7px;font-size:0.76rem;color:var(--ink-subtle);"><span class="ok">Solves:</span> ${s.risk}</div>`;
   }
-  $$('#hcToggles .chip-toggle').forEach((btn) => {
+  $$('#pipeSteps .pipe-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const k = btn.dataset.k;
-      hcState[k] = !hcState[k];
-      btn.classList.toggle('active', hcState[k]);
-      renderHc();
+      $$('#pipeSteps .pipe-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderPipe(btn.dataset.stage);
     });
   });
-  renderHc();
+  renderPipe('intake');
 
   // 2. GymCoach Split Recommender (mirrors backend deterministic engine)
   function renderGymCoach() {
@@ -133,11 +165,11 @@
     const stt = Math.round(turnover * 0.001);
     const exch = turnover * 0.0000297;
     const sebi = turnover * 0.000001;
-    const dp = 23.6; // typical DP sell fee incl GST
+    const dp = 23.6;
     const gst = (exch + sebi) * 0.18;
     const fees = stt + exch + sebi + dp + gst;
     const gain = sellQty * (sellPrice - issuePrice) - fees;
-    const tax = gain > 0 ? gain * 0.208 : 0; // 20% STCG + 4% cess
+    const tax = gain > 0 ? gain * 0.208 : 0;
     return turnover - fees - tax;
   }
   function fmt(n) {
@@ -176,30 +208,27 @@
   // Deep Case Studies
   const CASES = {
     healthcare: {
-      title: 'Clinical AI Documentation Platform',
-      subtitle: 'The Valor Solution · Production Day Job · Sanitized Summary (no PHI or proprietary code)',
+      title: 'AI-Assisted Documentation Platform',
+      subtitle: 'The Valor Solution · Production Day Job · Sanitized Architecture Overview',
       html: `
-        <h4>Problem &amp; Constraints</h4>
-        <p>Clinicians needed structured hospice &amp; home-health documentation generated with LLM assistance without dropping mandatory fields, treating denied symptoms as positive findings, or losing primary diagnosis tags on edit.</p>
-        <h4>Architecture Flow</h4>
+        <h4>Scope &amp; Timeline</h4>
+        <p>From Oct 2024 – Nov 2025 I built and maintained multiple UI pages, backend APIs, auth/admin/settings modules, and acted as Frontend Team Lead across 3 developers. From Nov 2025 – Present I took end-to-end ownership of the AI-assisted hospice documentation platform across frontend, backend, DB, prompts, and templates.</p>
+        <h4>High-Level System Flow</h4>
         <pre>React + Redux + MUI  ──►  Express + TypeORM  ──►  MongoDB
+                                │                  (chat messages, state vars,
+                                ▼                   templates, saved docs)
+  [Global Rules + Category Templates + Data Extraction
+   + Historical Review (prior notes &amp; uploads) + Final Generation]
                                 │
                                 ▼
-  [7-layer context: global prompt, template, subcategory rules,
-   state standards, patient/user context, selective history]
-                                │
-                                ▼
-    Collect  ──►  Validate Mandatory Fields  ──►  Generate Note
-                        │ (if missing)
-                        └─► Request missing clinical details</pre>
-        <h4>Key Engineering Decisions</h4>
+  Finalized Note / Care Plan ──► Outbound Save API ──► Downstream Sync Service</pre>
+        <h4>Core Engineering Challenges Solved</h4>
         <ul>
-          <li><strong>Separated collection from generation:</strong> Blocked note composition when mandatory clinical inputs were incomplete and supported adding details + regenerating.</li>
-          <li><strong>Boolean → 3-state <code>diagnosisRole</code>:</strong> Replaced <code>isPrimaryDiagnosis</code> with <code>"primary" | "secondary" | null</code> to keep symptoms, interventions, untreated comorbidities, and explicit denials cleanly separated and ordered.</li>
-          <li><strong>Code beyond prompts:</strong> Implemented frontend/backend logic changes for Acute Issue Follow-up workflows, revised a 17-story test documentation plan, and investigated chat-state vs. saved MongoDB document mismatches.</li>
+          <li><strong>Multi-prompt separation:</strong> Split responsibilities across global baseline rules, document templates, data extraction, historical review, and final generation instead of letting one monolithic prompt drift.</li>
+          <li><strong>Hybrid prompt + code control:</strong> Learned where prompt tuning works best versus where deterministic code flags and validation gates must feed explicit signals to the LLM for consistent outcomes.</li>
+          <li><strong>Living documents &amp; recovery:</strong> Managed evolving care plans (problems, goals, interventions updated across visits) and stored AI conversations message-by-message with workflow state variables in MongoDB for reliable history recovery.</li>
+          <li><strong>Downstream handoff APIs:</strong> Built APIs to forward saved notes and care plans after save so a separate integration service (built by another developer) could sync them into the client's external system.</li>
         </ul>
-        <h4>Verified Evaluation Results</h4>
-        <p>Recorded functional evaluation sets (not independent production accuracy metrics): <strong>30/30</strong> primary diagnosis · <strong>12/12</strong> comorbidity · <strong>4/4</strong> blank cases.</p>
       `
     },
     gymcoach: {
@@ -207,7 +236,7 @@
       subtitle: 'Personal Full-Stack Monorepo · Public Repo · Frontend & Backend built (AI Engine planned)',
       html: `
         <h4>Status Honesty</h4>
-        <p>Phase 1 frontend and backend core are built (enhancements &amp; live Atlas browser verification still pending on PR #4). The Phase 2 personalized AI coaching microservice is intentionally stubbed behind HTTP <code>501 ai_pending</code> contracts rather than faked with mocks.</p>
+        <p>Phase 1 frontend and backend core are built (enhancements &amp; live Atlas browser verification still pending). The Phase 2 personalized AI coaching microservice is intentionally stubbed behind HTTP <code>501 ai_pending</code> contracts rather than faked with mocks.</p>
         <h4>Monorepo Architecture</h4>
         <pre>gymcoach-ai/
 ├── client/      React 19 · Vite 8 · MUI v9 · react-hook-form · Axios
@@ -215,11 +244,10 @@
 │                Route → Validator → Auth → Controller → Service → Model
 ├── ai-service/  FastAPI stub boundary (planned Phase 2 coaching engine)
 └── docs/        ADR-001, API Overview, Sprint logs</pre>
-        <h4>What Was Verified</h4>
+        <h4>Highlights</h4>
         <ul>
-          <li>6 Mongoose models, 28+ REST endpoints, 40+ seeded exercises, 7 integrated dashboard modals.</li>
-          <li><strong>41/41</strong> backend validator unit tests passing via <code>node --test</code>, clean ESLint (0 errors), clean Vite build.</li>
-          <li>Recovered cleanly from an accidental tooling-file leak in PR #1 by creating a fresh cherry-picked branch (PR #2) instead of rewriting shared history.</li>
+          <li>6 Mongoose models, 28+ REST endpoints, 40+ seeded exercises, 7 integrated dashboard modals, and backend validator test suite.</li>
+          <li>Clean ESLint (0 errors) and Vite production build; recovered cleanly from an accidental tooling-file leak via cherry-picked PR hygiene instead of rewriting shared history.</li>
         </ul>
       `
     },
@@ -238,14 +266,13 @@ Loopback Node API (127.0.0.1:5050) + Dual-Layer Privacy Firewall
         │
         ▼
 Native Swift NSWindow + WKWebView + EventKit + AXUIElement (127.0.0.1:5051)</pre>
-        <h4>Hard Bugs Caught &amp; Solved</h4>
+        <h4>Key Issues Caught &amp; Resolved</h4>
         <ul>
-          <li><strong>8.0% → 0.0% idle CPU &amp; mic flicker:</strong> Replaced always-listen restart loops and C wrapper with persistent <code>AVAudioEngine</code> + RMS VAD gate, session-generation guards, and <code>LSUIElement=true</code>.</li>
-          <li><strong>Zero Chrome helpers:</strong> Migrated dashboard from Chrome app wrapper to native dark-mode <code>NSWindow</code>.</li>
-          <li><strong>Parser bug:</strong> Fixed substring false-positive where <code>'pr'</code> inside <code>'press'</code> tagged gym logs as <code>#dev</code>.</li>
+          <li><strong>Resource drain &amp; mic flicker:</strong> Replaced always-listen restart loops and C wrapper with persistent <code>AVAudioEngine</code> + RMS VAD gate, session-generation guards, and <code>LSUIElement=true</code> — reducing idle CPU from 8.0% to 0.0% and removing Chrome helper windows.</li>
+          <li><strong>Intent parsing bug:</strong> Caught and fixed substring false-positive tagging (e.g., <code>'pr'</code> matching inside <code>'press'</code>).</li>
         </ul>
         <h4>Pending Verification</h4>
-        <p><strong>18/18</strong> automated unit/security/E2E tests pass. Live Gemini API key testing and final macOS TCC permission re-check under the updated bundle ID remain pending.</p>
+        <p>Live Gemini API key testing and final macOS TCC permission re-check under the updated bundle ID remain pending.</p>
       `
     },
     ipo: {
@@ -253,15 +280,13 @@ Native Swift NSWindow + WKWebView + EventKit + AXUIElement (127.0.0.1:5051)</pre
       subtitle: 'Zero-Dependency Offline Utility · Live on Portfolio · Private Repo',
       html: `
         <h4>Problem</h4>
-        <p>Retail brokers don't deduct 20.8% STCG tax on sell day, and default SL-Limit offsets (-10 paise) risk skipped fills. Simple spreadsheet math miscalculates how many shares to sell to truly recover principal after fees and tax.</p>
+        <p>Retail brokers don't deduct 20.8% STCG tax on sell day, and naive stop-loss offsets risk skipped fills. Simple spreadsheet math miscalculates how many shares to sell to truly recover principal after fees and tax.</p>
         <h4>Solution</h4>
         <ul>
           <li><strong>Iterative integer solver:</strong> Checks exact fee stack (STT, exchange, SEBI, DP fee, GST) + 20.8% STCG u/s 111A to find the minimum shares required to recover invested capital.</li>
           <li><strong>Dual 4% &amp; 6% trailing stop-loss tables</strong> with NSE tick-size rounding and red-open loss cap.</li>
           <li><strong>100-point evaluator + 5-day exit planner</strong> with weekend skipping and lock-in cliff reminders.</li>
         </ul>
-        <h4>Verification</h4>
-        <p><strong>9/9</strong> Node.js math invariant tests passing (minimality, zero tax on loss, tick-size rounding, 1-share lot). Fee math verified within ~₹0.02 against a real contract note.</p>
       `
     }
   };
@@ -284,11 +309,12 @@ Native Swift NSWindow + WKWebView + EventKit + AXUIElement (127.0.0.1:5051)</pre
 
   // Command Palette (Cmd+K / Ctrl+K)
   const COMMANDS = [
-    { label: 'Go to Clinical AI Platform', k: 'work', run: () => location.hash = '#healthcare' },
+    { label: 'Go to AI Documentation Platform', k: 'work', run: () => location.hash = '#healthcare' },
     { label: 'Go to GymCoach AI', k: 'work', run: () => location.hash = '#gymcoach' },
     { label: 'Go to Darling / ThoughtForge', k: 'work', run: () => location.hash = '#darling' },
     { label: 'Go to Live IPO Calculator', k: 'demo', run: () => location.hash = '#ipo-demo' },
-    { label: 'Open Case Study: Clinical AI', k: 'case', run: () => openCase('healthcare') },
+    { label: 'Go to Engineering Notes', k: 'notes', run: () => location.hash = '#notes' },
+    { label: 'Open Case Study: AI Documentation', k: 'case', run: () => openCase('healthcare') },
     { label: 'Open Case Study: GymCoach AI', k: 'case', run: () => openCase('gymcoach') },
     { label: 'Open Case Study: Darling', k: 'case', run: () => openCase('darling') },
     { label: 'Open Full 3-Tab IPO Calculator', k: 'link', run: () => window.open('ipo-demo.html', '_blank') },

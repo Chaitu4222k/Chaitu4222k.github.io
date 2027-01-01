@@ -291,9 +291,48 @@ h2 {
   font-family: var(--font-mono);
 }
 .field input, .field select, .demo-input {
-  width: 100%; padding: 7px 10px; border-radius: 7px;
+  width: 100%; padding: 8px 11px; border-radius: 7px;
   border: 1px solid var(--border-strong); background: var(--bg-elev); color: var(--ink);
   font-family: var(--font-mono); font-size: 0.84rem;
+}
+.field select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding-right: 34px;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%234b5563' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 11px center;
+  background-size: 14px 14px;
+}
+[data-theme="dark"] .field select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23cbd5e1' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+}
+/* Pipeline Stage Inspector */
+.pipeline-steps {
+  display: flex; flex-wrap: wrap; gap: 6px;
+}
+.pipe-btn {
+  border: 1px solid var(--border-strong); background: var(--bg-elev); color: var(--ink-muted);
+  font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600;
+  padding: 6px 10px; border-radius: 7px; cursor: pointer; transition: all 0.12s;
+}
+.pipe-btn:hover { border-color: var(--teal); color: var(--ink); }
+.pipe-btn.active {
+  background: var(--teal); color: #fff; border-color: var(--teal);
+}
+[data-theme="dark"] .pipe-btn.active { color: #0e1217; }
+.pipe-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px;
+}
+.pipe-cell {
+  background: var(--bg-soft); border: 1px solid var(--border);
+  border-radius: 6px; padding: 7px 9px; font-size: 0.77rem; line-height: 1.4;
+}
+.pipe-cell strong {
+  display: block; font-size: 0.68rem; text-transform: uppercase;
+  letter-spacing: 0.06em; color: var(--teal); margin-bottom: 2px;
 }
 .field input:focus, .field select:focus, .demo-input:focus {
   outline: 2px solid var(--teal-border); border-color: var(--teal);
@@ -437,7 +476,7 @@ footer p { color: var(--ink-muted); margin: 0 auto 24px; max-width: 520px; }
 }
 @media (max-width: 600px) {
   .nav-links { display: none; }
-  .notes-grid, .bento-stack, .ipo-stats { grid-template-columns: 1fr; }
+  .notes-grid, .bento-stack, .ipo-stats, .pipe-grid { grid-template-columns: 1fr; }
   .hero { padding: 48px 0 40px; }
   section { padding: 48px 0; }
 }
