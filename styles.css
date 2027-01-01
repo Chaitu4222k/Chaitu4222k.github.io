@@ -65,7 +65,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 84px; background: var(--bg); }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; background: var(--bg); overflow-x: clip; }
 body {
   margin: 0; background: var(--bg); color: var(--ink);
   font-family: var(--font-body); font-size: 16px; line-height: 1.6;
@@ -535,11 +535,24 @@ footer p { color: var(--ink-muted); max-width: 500px; margin: 10px auto 24px; }
   .ipo-workbench { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
+  .nav-inner { gap: 10px; padding: 10px 14px; }
+  .brand-text { display: none; }
+  #cmdBtn { display: none; }
+  .nav-actions { gap: 6px; }
+  .hero { padding: 88px 0 44px; min-height: auto; }
+  .hero h1 { font-size: clamp(1.85rem, 8.2vw, 2.35rem); }
+  .eyebrow { font-size: 0.66rem; letter-spacing: 0.05em; padding: 5px 10px; max-width: 100%; white-space: normal; }
+  .hero-lead { font-size: 0.94rem; }
+  .console-out { height: 190px; font-size: 0.74rem; padding: 12px; }
+  .console-chips { padding: 0 10px 8px; }
+  .wb-tabs { grid-template-columns: 1fr; }
+  .wb-panel { padding: 16px; }
   .diff-cols, .ladder { grid-template-columns: 1fr; }
-  .gc-days { grid-template-columns: repeat(3, 1fr); }
-  .set-row { grid-template-columns: 1.2fr 0.6fr 0.6fr auto; font-size: 0.76rem; }
-  .float-dock { max-width: calc(100vw - 20px); overflow-x: auto; }
-  .dock-link { padding: 5px 9px; font-size: 0.72rem; }
+  .gc-days { grid-template-columns: repeat(2, 1fr); }
+  .set-row { grid-template-columns: 1.4fr 0.7fr auto; font-size: 0.76rem; }
+  .float-dock { bottom: 12px; padding: 4px; gap: 2px; max-width: calc(100vw - 16px); }
+  .dock-link { padding: 6px 9px; font-size: 0.72rem; white-space: nowrap; }
+  .dock-pct { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
