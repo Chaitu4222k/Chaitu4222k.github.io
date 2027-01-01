@@ -2,6 +2,8 @@
   const EMAIL = 'konduruchaitanya99@gmail.com';
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => Array.from(document.querySelectorAll(s));
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (n, a, b) => Math.min(b, Math.max(a, n));
 
   let toastTimer;
   function showToast(msg) {
@@ -12,13 +14,12 @@
     toastTimer = setTimeout(() => t.classList.remove('show'), 2100);
   }
 
-  // Theme toggle
-  const savedTheme = localStorage.getItem('kc-theme') ||
-    (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  // Theme toggle (defaults to DARK cosmic mode; saves under kc-theme-v5)
+  const savedTheme = localStorage.getItem('kc-theme-v5') || 'dark';
   function applyTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme);
     $('#themeBtn').textContent = theme === 'dark' ? 'Light' : 'Dark';
-    localStorage.setItem('kc-theme', theme);
+    localStorage.setItem('kc-theme-v5', theme);
   }
   applyTheme(savedTheme);
   $('#themeBtn').addEventListener('click', () => {
@@ -34,14 +35,248 @@
   $('#copyEmailHero').addEventListener('click', copyEmail);
   $('#copyEmailFooter').addEventListener('click', copyEmail);
 
-  // Blueprint mouse coordinate readout
-  const hero = $('.hero');
-  hero.addEventListener('pointermove', (e) => {
-    const r = hero.getBoundingClientRect();
-    $('#coordBadge').textContent = `x: ${Math.round(e.clientX - r.left)} · y: ${Math.round(e.clientY - r.top)}`;
+  // ── 1. Full-Page 3D Warp Starfield + Interactive Constellation Overlay ──
+  let scrollVel = 0, lastScrollY = scrollY, mx = -999, my = -999;
+  (() => {
+    const canvas = $('#starCanvas');
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    let w = 0, h = 0, stars = [], consts = [], shooting = [];
+
+    function init() {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      w = innerWidth;
+      h = innerHeight;
+      canvas.width = Math.max(1, w * dpr);
+      canvas.height = Math.max(1, h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const starCount = clamp(Math.floor((w * h) / 5600), 140, 290);
+      stars = Array.from({ length: starCount }, () => ({
+        x: (Math.random() - 0.5) * w * 2,
+        y: (Math.random() - 0.5) * h * 2,
+        z: Math.random() * w + 1,
+        amber: Math.random() < 0.16,
+        tw: Math.random() * Math.PI * 2
+      }));
+      const nodeCount = clamp(Math.floor((w * h) / 34000), 22, 42);
+      consts = Array.from({ length: nodeCount }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: (Math.random() - 0.5) * 0.25,
+        r: Math.random() < 0.25 ? 2.6 : 1.7,
+        amber: Math.random() < 0.22
+      }));
+    }
+
+    function frame() {
+      const dark = document.documentElement.getAttribute('data-theme') !== 'light';
+      ctx.clearRect(0, 0, w, h);
+
+      // Decay scroll velocity for smooth warp streaks
+      const speed = 0.55 + Math.min(Math.abs(scrollVel) * 0.45, 22);
+      scrollVel *= 0.88;
+
+      const cx = w / 2 + (mx > 0 ? (mx - w / 2) * 0.04 : 0);
+      const cy = h / 2 + (my > 0 ? (my - h / 2) * 0.04 : 0);
+
+      // Z-depth warp stars
+      for (const s of stars) {
+        if (!calm) {
+          s.z -= speed;
+          s.tw += 0.03;
+          if (s.z <= 1) {
+            s.x = (Math.random() - 0.5) * w * 2;
+            s.y = (Math.random() - 0.5) * h * 2;
+            s.z = w;
+          }
+        }
+        const k = 320 / s.z;
+        const px = s.x * k + cx;
+        const py = s.y * k + cy;
+        if (px < -40 || px > w + 40 || py < -40 || py > h + 40) continue;
+        const depth = 1 - s.z / w;
+        const r = clamp(depth * 2.2, 0.4, 2.5);
+        const tw = 0.72 + Math.sin(s.tw) * 0.28;
+        const alpha = (dark ? depth * 0.96 : depth * 0.42) * tw;
+        const rgb = s.amber ? (dark ? '251,191,36' : '180,83,9') : (dark ? '226,245,243' : '15,118,110');
+
+        if (speed > 2.2 && !calm) {
+          const prevK = 320 / (s.z + speed * 2.4);
+          const ox = s.x * prevK + cx;
+          const oy = s.y * prevK + cy;
+          ctx.strokeStyle = `rgba(${rgb},${(alpha * 0.65).toFixed(3)})`;
+          ctx.lineWidth = r * 0.9;
+          ctx.beginPath();
+          ctx.moveTo(ox, oy);
+          ctx.lineTo(px, py);
+          ctx.stroke();
+        }
+        ctx.fillStyle = `rgba(${rgb},${alpha.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(px, py, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Interactive constellation web near cursor
+      const lineRGB = dark ? '45,212,191' : '15,118,110';
+      const amberRGB = dark ? '251,191,36' : '180,83,9';
+      for (const n of consts) {
+        if (!calm) {
+          n.x += n.vx;
+          n.y += n.vy;
+          if (n.x < 0 || n.x > w) n.vx *= -1;
+          if (n.y < 0 || n.y > h) n.vy *= -1;
+        }
+        if (mx > 0) {
+          const d = Math.hypot(mx - n.x, my - n.y);
+          if (d < 175) {
+            ctx.strokeStyle = `rgba(${lineRGB},${((1 - d / 175) * (dark ? 0.38 : 0.24)).toFixed(3)})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(mx, my);
+            ctx.stroke();
+          }
+        }
+        ctx.fillStyle = `rgba(${n.amber ? amberRGB : lineRGB},${dark ? 0.55 : 0.34})`;
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      for (let i = 0; i < consts.length; i++) {
+        for (let j = i + 1; j < consts.length; j++) {
+          const a = consts[i], b = consts[j];
+          const d = Math.hypot(a.x - b.x, a.y - b.y);
+          if (d < 145) {
+            ctx.strokeStyle = `rgba(${lineRGB},${((1 - d / 145) * (dark ? 0.16 : 0.1)).toFixed(3)})`;
+            ctx.lineWidth = 0.85;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      // Rare shooting comet
+      if (!calm && dark && shooting.length < 1 && Math.random() < 0.004) {
+        shooting.push({ x: Math.random() * w * 0.7, y: Math.random() * h * 0.35, vx: 7 + Math.random() * 5, vy: 2.8 + Math.random() * 2, life: 1 });
+      }
+      shooting = shooting.filter((s) => {
+        s.x += s.vx; s.y += s.vy; s.life -= 0.025;
+        if (s.life <= 0) return false;
+        const grad = ctx.createLinearGradient(s.x, s.y, s.x - s.vx * 11, s.y - s.vy * 11);
+        grad.addColorStop(0, `rgba(94,234,212,${s.life})`);
+        grad.addColorStop(1, 'rgba(94,234,212,0)');
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(s.x, s.y);
+        ctx.lineTo(s.x - s.vx * 11, s.y - s.vy * 11);
+        ctx.stroke();
+        return true;
+      });
+
+      if (!calm) requestAnimationFrame(frame);
+    }
+
+    init();
+    frame();
+    addEventListener('resize', () => { init(); if (calm) frame(); });
+  })();
+
+  addEventListener('pointermove', (e) => {
+    mx = e.clientX;
+    my = e.clientY;
+    const cb = $('#coordBadge');
+    if (cb) cb.textContent = `x: ${Math.round(e.clientX)} · y: ${Math.round(e.clientY)}`;
   }, { passive: true });
 
-  // ── 0. Interactive Hero Console ──
+  // ── 2. Scroll Choreography: Progress, Marquee Velocity, 3D Reveals, Bottom Dock ──
+  let marqueeX = 0;
+  const marqueeTrack = $('#marqueeTrack');
+  const dockLinks = $$('.dock-link');
+  const dockTargets = dockLinks.map((a) => $('#' + a.dataset.sec));
+
+  const revIO = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      revIO.unobserve(e.target);
+    });
+  }, { rootMargin: '0px 0px 30px 0px' });
+  $$('.rev').forEach((el) => revIO.observe(el));
+  setTimeout(() => {
+    $$('.rev:not(.in)').forEach((el) => {
+      if (el.getBoundingClientRect().top < innerHeight * 1.15) el.classList.add('in');
+    });
+  }, 800);
+
+  function updateScroll() {
+    const dy = scrollY - lastScrollY;
+    lastScrollY = scrollY;
+    scrollVel = clamp(dy * 1.2 + scrollVel * 0.5, -35, 35);
+
+    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    const pct = clamp(scrollY / max, 0, 1);
+    $('#progressTop').style.transform = `scaleX(${pct})`;
+    $('#dockPct').textContent = Math.round(pct * 100) + '%';
+
+    let activeIdx = 0;
+    dockTargets.forEach((el, i) => {
+      if (el && el.getBoundingClientRect().top < innerHeight * 0.45) activeIdx = i;
+    });
+    dockLinks.forEach((a, i) => a.classList.toggle('active', i === activeIdx));
+
+    $$('.rev:not(.in)').forEach((el) => {
+      if (el.getBoundingClientRect().top < innerHeight * 1.05) el.classList.add('in');
+    });
+  }
+  addEventListener('scroll', updateScroll, { passive: true });
+  updateScroll();
+
+  function tickMarquee() {
+    if (!calm && marqueeTrack) {
+      const half = marqueeTrack.scrollWidth / 2 || 800;
+      marqueeX -= 0.75 + scrollVel * 0.16;
+      if (marqueeX <= -half) marqueeX += half;
+      if (marqueeX > 0) marqueeX -= half;
+      marqueeTrack.style.transform = `translate3d(${marqueeX.toFixed(1)}px, 0, 0)`;
+    }
+    requestAnimationFrame(tickMarquee);
+  }
+  tickMarquee();
+
+  // ── 3. 3D Mouse Tilt + Glare & Magnetic Buttons ──
+  if (!calm && matchMedia('(hover: hover)').matches) {
+    $$('.tilt-card').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width;
+        const py = (e.clientY - r.top) / r.height;
+        card.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+        card.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+        const rx = (0.5 - py) * 6;
+        const ry = (px - 0.5) * 6;
+        card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
+      });
+      card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+    });
+
+    $$('.magnetic').forEach((btn) => {
+      btn.addEventListener('pointermove', (e) => {
+        const r = btn.getBoundingClientRect();
+        const dx = (e.clientX - (r.left + r.width / 2)) * 0.18;
+        const dy = (e.clientY - (r.top + r.height / 2)) * 0.22;
+        btn.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+      });
+      btn.addEventListener('pointerleave', () => { btn.style.transform = ''; });
+    });
+  }
+
+  // ── 4. Hero Interactive Dev Console ──
   const CMDS = {
     whoami: 'Konduru Chaitanya — Junior Software Developer (Acting Frontend Team Lead)\nThe Valor Solution · Bengaluru · IIIT Trichy B.Tech CSE \'24 (8.17 CGPA)',
     stack: 'Frontend: React, Vite, Redux, Material UI, React Hook Form, Angular\nBackend:  Node.js, Express, REST APIs, TypeORM, Mongoose\nDB & AI:  MongoDB, SQL, OpenAI APIs, Multi-Prompt Workflows, whisper.cpp',
@@ -74,12 +309,12 @@
     $('#consoleInput').value = '';
   });
 
-  // ── Workbench Tab Switcher ──
+  // ── 5. Workbench Tabs + Ambient Aura Hue Shift ──
   const TAB_META = {
-    'ai-docs': { path: 'workbench / 01-ai-docs-diff-lab', status: 'Sanitized Overview' },
-    gymcoach: { path: 'workbench / 02-gymcoach-set-logger', status: 'Frontend & Backend Built' },
-    darling: { path: 'workbench / 03-darling-menubar-audit', status: 'AI-Directed · Private' },
-    ipo: { path: 'workbench / 04-ipo-risk-gauge', status: 'Live Math' }
+    'ai-docs': { path: 'workbench / 01-ai-docs-diff-lab', status: 'Sanitized Overview', glow: 'rgba(45, 212, 191, 0.22)' },
+    gymcoach: { path: 'workbench / 02-gymcoach-set-logger', status: 'Frontend & Backend Built', glow: 'rgba(52, 211, 153, 0.22)' },
+    darling: { path: 'workbench / 03-darling-menubar-audit', status: 'AI-Directed · Private', glow: 'rgba(251, 191, 36, 0.20)' },
+    ipo: { path: 'workbench / 04-ipo-risk-gauge', status: 'Live Math', glow: 'rgba(56, 189, 248, 0.22)' }
   };
   function switchTab(id) {
     $$('.wb-tab').forEach((t) => {
@@ -90,10 +325,11 @@
     $$('.wb-panel').forEach((p) => p.classList.toggle('active', p.id === 'panel-' + id));
     $('#wbPath').textContent = TAB_META[id].path;
     $('#wbStatus').textContent = TAB_META[id].status;
+    $('#wbAura').style.setProperty('--wb-glow', TAB_META[id].glow);
   }
   $$('.wb-tab').forEach((t) => t.addEventListener('click', () => switchTab(t.dataset.tab)));
 
-  // ── TAB 1: Prompt-Only vs. Prompt + Code Flags Diff Lab ──
+  // TAB 1: Prompt vs Code Diff Lab
   const DIFFS = {
     missing: {
       left: [['del', '- chat: "Generate final note"'], ['del', '- LLM guesses missing fields'], ['neu', '  status: "completed" (premature)']],
@@ -131,12 +367,8 @@
   }));
   renderDiff('missing');
 
-  // ── TAB 2: GymCoach Interactive Live Workout Set Logger ──
-  const GC_SPLITS = {
-    3: ['Full A', 'Full B', 'Full C'],
-    4: ['Upper A', 'Lower A', 'Upper B', 'Lower B'],
-    6: ['Push A', 'Pull A', 'Legs A', 'Push B', 'Pull B', 'Legs B']
-  };
+  // TAB 2: GymCoach Live Set Logger
+  const GC_SPLITS = { 3: ['Full A', 'Full B', 'Full C'], 4: ['Upper A', 'Lower A', 'Upper B', 'Lower B'], 6: ['Push A', 'Pull A', 'Legs A', 'Push B', 'Pull B', 'Legs B'] };
   const GC_SETS = [
     { ex: 'Bench Press', kg: 60, reps: 10 },
     { ex: 'Incline DB Press', kg: 22, reps: 12 },
@@ -155,10 +387,7 @@
       const v = s.kg * s.reps;
       total += v;
       if (gcDone[i]) logged += v;
-      return `<div class="set-row ${gcDone[i] ? 'done' : ''}">
-        <strong>${s.ex}</strong><span>${s.kg} kg</span><span>× ${s.reps}</span>
-        <button class="set-check" type="button" data-i="${i}" aria-label="Toggle ${s.ex} set">${gcDone[i] ? '✓' : ''}</button>
-      </div>`;
+      return `<div class="set-row ${gcDone[i] ? 'done' : ''}"><strong>${s.ex}</strong><span>${s.kg} kg</span><span>× ${s.reps}</span><button class="set-check" type="button" data-i="${i}" aria-label="Toggle ${s.ex} set">${gcDone[i] ? '✓' : ''}</button></div>`;
     }).join('');
     $('#gcVol').textContent = `${logged.toLocaleString()} / ${total.toLocaleString()} kg`;
     $('#gcVolFill').style.width = `${Math.round((logged / total) * 100)}%`;
@@ -176,38 +405,27 @@
   }));
   renderGc();
 
-  // ── TAB 3: Darling Menu-Bar Simulator + Live Audit Log ──
+  // TAB 3: Darling Menu-Bar Audit Log
   const BLOCKED = ['whatsapp', 'mail', 'messages', 'contacts', 'keychain', '1password', 'bitwarden', '.ssh', '.aws', '.gnupg'];
-  function nowTime() {
-    return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-  }
-  function tickClock() {
-    $('#macClock').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-  }
+  const nowTime = () => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  const tickClock = () => { $('#macClock').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); };
   tickClock(); setInterval(tickClock, 30000);
-
   function addAudit(kind, msg) {
-    const log = $('#auditLog');
     const row = document.createElement('div');
     row.className = 'audit-row';
     const cls = kind === 'DENY' ? 'a-no' : kind === 'LOCAL' ? 'a-loc' : 'a-ok';
     row.innerHTML = `<span style="color:#64748b">${nowTime()}</span><span class="${cls}">[${kind}]</span><span>${msg}</span>`;
-    log.prepend(row);
+    $('#auditLog').prepend(row);
   }
   function runDarling() {
     const txt = ($('#drInput').value || '').trim();
     if (!txt) return;
     const low = txt.toLowerCase();
     const hit = BLOCKED.find((k) => low.includes(k));
-    if (hit) {
-      addAudit('DENY', `Blocked "${txt}" — firewall rule matched "${hit}"`);
-    } else if (/\b(squat|bench|press|deadlift|curl|workout|sets|reps|cardio)\b/.test(low)) {
-      addAudit('ALLOW', `fitness_log → local MongoDB (word-boundary safe)`);
-    } else if (/\b(remind|schedule|call|review|deploy|buy|tomorrow|pm|am)\b/.test(low)) {
-      addAudit('ALLOW', `task_reminder → Kanban + Apple EventKit (127.0.0.1:5051)`);
-    } else {
-      addAudit('LOCAL', `voice_note → stored offline (no external API call)`);
-    }
+    if (hit) addAudit('DENY', `Blocked "${txt}" — firewall rule matched "${hit}"`);
+    else if (/\b(squat|bench|press|deadlift|curl|workout|sets|reps|cardio)\b/.test(low)) addAudit('ALLOW', `fitness_log → local MongoDB (word-boundary safe)`);
+    else if (/\b(remind|schedule|call|review|deploy|buy|tomorrow|pm|am)\b/.test(low)) addAudit('ALLOW', `task_reminder → Kanban + Apple EventKit (127.0.0.1:5051)`);
+    else addAudit('LOCAL', `voice_note → stored offline (no external API call)`);
   }
   addAudit('ALLOW', 'Loopback privacy firewall online (127.0.0.1:5050)');
   $('#drRun').addEventListener('click', runDarling);
@@ -215,7 +433,7 @@
   $('#drInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') runDarling(); });
   $$('#panel-darling [data-pr]').forEach((b) => b.addEventListener('click', () => { $('#drInput').value = b.dataset.pr; runDarling(); }));
 
-  // ── TAB 4: Live IPO Gauge & SL Ladder ──
+  // TAB 4: Live IPO Risk Arc & SL Ladder
   const ISSUE = 425;
   const tick = (p) => (p < 250 ? 0.01 : p < 1000 ? 0.05 : p < 5000 ? 0.1 : 0.5);
   const roundDown = (p) => Math.floor((p + 1e-9) / tick(p)) * tick(p);
@@ -248,7 +466,7 @@
   $('#ipQty').addEventListener('input', renderIpo);
   renderIpo();
 
-  // ── Horizontal Career Milestone Ribbon ──
+  // Horizontal Career Milestone Ribbon
   const MILES = {
     ai: {
       title: 'Junior Software Developer — AI Documentation Platform',
@@ -287,7 +505,7 @@
   }));
   renderMile('ai');
 
-  // ── Accordion Engineering Notes ──
+  // Accordion Engineering Notes
   $$('#notesAcc .acc-trigger').forEach((btn) => btn.addEventListener('click', () => {
     const item = btn.parentElement;
     const willOpen = !item.classList.contains('open');
@@ -295,7 +513,7 @@
     btn.querySelector('.plus').textContent = willOpen ? '−' : '+';
   }));
 
-  // ── Command Palette (Cmd+K) ──
+  // Command Palette
   const PAL = [
     { label: 'Workbench: 01 AI Docs Diff Lab', k: 'tab', run: () => { switchTab('ai-docs'); location.hash = '#workbench'; } },
     { label: 'Workbench: 02 GymCoach Set Logger', k: 'tab', run: () => { switchTab('gymcoach'); location.hash = '#workbench'; } },
