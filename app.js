@@ -367,38 +367,67 @@
   }));
   renderDiff('missing');
 
-  // TAB 2: GymCoach Live Set Logger
-  const GC_SPLITS = { 3: ['Full A', 'Full B', 'Full C'], 4: ['Upper A', 'Lower A', 'Upper B', 'Lower B'], 6: ['Push A', 'Pull A', 'Legs A', 'Push B', 'Pull B', 'Legs B'] };
-  const GC_SETS = [
-    { ex: 'Bench Press', kg: 60, reps: 10 },
-    { ex: 'Incline DB Press', kg: 22, reps: 12 },
-    { ex: 'Lat Pulldown', kg: 50, reps: 10 },
-    { ex: 'Shoulder Press', kg: 35, reps: 10 }
-  ];
-  let gcDays = 4, gcDone = [true, false, false, false];
+  // TAB 2: GymCoach Real Starter Routines (synced verbatim with server/src/services/routineService.js)
+  const GC_ROUTINES = {
+    3: {
+      note: '≤3 days/wk → 3-day Full Body starter (Day 2 is Active Recovery / Rest in routineService.js).',
+      days: [
+        { short: 'Full Body', full: 'Day 1: Full Body Foundation', rest: false, exercises: [['Barbell Squat', '3 × 8–10'], ['Barbell Bench Press', '3 × 8–12'], ['Bent-Over Barbell Row', '3 × 8–12'], ['Plank', '3 × 30–60s']] },
+        { short: 'Rest', full: 'Day 2: Active Recovery / Rest', rest: true, exercises: [] },
+        { short: 'Full Body', full: 'Day 3: Full Body Strength & Hypertrophy', rest: false, exercises: [['Romanian Deadlift', '3 × 8–10'], ['Overhead Barbell Press', '3 × 6–10'], ['Pull-ups', '3 × 6–10'], ['Dumbbell Bicep Curls', '3 × 10–15']] }
+      ]
+    },
+    4: {
+      note: '4 days/wk → 4-day Upper / Lower Power & Hypertrophy split (click any day to inspect).',
+      days: [
+        { short: 'Upper Pow', full: 'Day 1: Upper Body Power', rest: false, exercises: [['Barbell Bench Press', '4 × 6–8'], ['Barbell Bent-Over Row', '4 × 6–8'], ['Overhead Barbell Press', '3 × 8–10']] },
+        { short: 'Lower Pow', full: 'Day 2: Lower Body Power', rest: false, exercises: [['Barbell Squat', '4 × 6–8'], ['Romanian Deadlift', '3 × 8–10'], ['Standing Calf Raises', '3 × 12–15']] },
+        { short: 'Upper Hyp', full: 'Day 3: Upper Body Hypertrophy', rest: false, exercises: [['Incline Dumbbell Press', '3 × 10–12'], ['Lat Pulldowns', '3 × 10–12'], ['Tricep Rope Pushdowns', '3 × 12–15']] },
+        { short: 'Lower/Core', full: 'Day 4: Lower Body & Core Hypertrophy', rest: false, exercises: [['Leg Press', '3 × 10–12'], ['Walking Dumbbell Lunges', '3 × 10–12'], ['Hanging Leg Raises', '3 × 10–15']] }
+      ]
+    },
+    6: {
+      note: '5–6 days/wk → Push / Pull / Legs starter (routineService.js currently defines the 3-day PPL cycle).',
+      days: [
+        { short: 'Push', full: 'Day 1: Push (Chest / Shoulders / Triceps)', rest: false, exercises: [['Barbell Bench Press', '3 × 8–10'], ['Overhead Barbell Press', '3 × 8–10'], ['Incline Dumbbell Press', '3 × 10–12'], ['Dips', '3 × 8–12']] },
+        { short: 'Pull', full: 'Day 2: Pull (Back / Biceps / Rear Delts)', rest: false, exercises: [['Conventional Deadlift', '3 × 5–8'], ['Pull-ups', '3 × 8–12'], ['Barbell Bent-Over Row', '3 × 8–12'], ['Barbell Bicep Curl', '3 × 10–12']] },
+        { short: 'Legs/Core', full: 'Day 3: Legs & Core', rest: false, exercises: [['Barbell Squat', '4 × 6–10'], ['Romanian Deadlift', '3 × 8–12'], ['Leg Press', '3 × 10–12'], ['Hanging Leg Raises', '3 × 12–15']] }
+      ]
+    }
+  };
+  let gcDays = 4, gcDayIdx = 0, gcDoneMap = { '4-0-0': true };
   function renderGc() {
-    const names = GC_SPLITS[gcDays];
-    $('#gcDaysGrid').innerHTML = Array.from({ length: 6 }, (_, i) => {
-      const on = i < gcDays;
-      return `<div class="gc-day ${on ? 'active' : 'rest'}"><strong>D${i + 1}</strong>${on ? names[i] : 'Rest'}</div>`;
+    const r = GC_ROUTINES[gcDays];
+    if (!r.days[gcDayIdx] || r.days[gcDayIdx].rest) gcDayIdx = 0;
+    $('#gcDaysGrid').innerHTML = r.days.map((d, i) => {
+      const cls = d.rest ? 'rest' : `active${i === gcDayIdx ? ' selected' : ''}`;
+      return `<button class="gc-day ${cls}" type="button" data-di="${i}" ${d.rest ? 'disabled' : ''}><strong>D${i + 1}</strong>${d.short}</button>`;
     }).join('');
-    let logged = 0, total = 0;
-    $('#gcSetList').innerHTML = GC_SETS.map((s, i) => {
-      const v = s.kg * s.reps;
-      total += v;
-      if (gcDone[i]) logged += v;
-      return `<div class="set-row ${gcDone[i] ? 'done' : ''}"><strong>${s.ex}</strong><span>${s.kg} kg</span><span>× ${s.reps}</span><button class="set-check" type="button" data-i="${i}" aria-label="Toggle ${s.ex} set">${gcDone[i] ? '✓' : ''}</button></div>`;
+    $$('#gcDaysGrid .gc-day:not([disabled])').forEach((btn) => btn.addEventListener('click', () => {
+      gcDayIdx = Number(btn.dataset.di);
+      renderGc();
+    }));
+    const cur = r.days[gcDayIdx];
+    $('#gcDayNote').textContent = `${cur.full} · ${r.note}`;
+    let doneCount = 0;
+    $('#gcSetList').innerHTML = cur.exercises.map(([ex, scheme], i) => {
+      const key = `${gcDays}-${gcDayIdx}-${i}`;
+      const isDone = Boolean(gcDoneMap[key]);
+      if (isDone) doneCount++;
+      return `<div class="set-row ${isDone ? 'done' : ''}"><strong>${ex}</strong><span style="font-family:var(--font-mono);color:var(--ink-subtle);font-size:0.78rem;">${scheme}</span><button class="set-check" type="button" data-k="${key}" aria-label="Toggle ${ex}">${isDone ? '✓' : ''}</button></div>`;
     }).join('');
-    $('#gcVol').textContent = `${logged.toLocaleString()} / ${total.toLocaleString()} kg`;
-    $('#gcVolFill').style.width = `${Math.round((logged / total) * 100)}%`;
+    const total = cur.exercises.length || 1;
+    $('#gcVol').textContent = `${doneCount} / ${cur.exercises.length} exercises`;
+    $('#gcVolFill').style.width = `${Math.round((doneCount / total) * 100)}%`;
     $$('#gcSetList .set-check').forEach((btn) => btn.addEventListener('click', () => {
-      const i = Number(btn.dataset.i);
-      gcDone[i] = !gcDone[i];
+      const k = btn.dataset.k;
+      gcDoneMap[k] = !gcDoneMap[k];
       renderGc();
     }));
   }
   $$('#gcDaysCtrl .seg-btn').forEach((b) => b.addEventListener('click', () => {
     gcDays = Number(b.dataset.d);
+    gcDayIdx = 0;
     $$('#gcDaysCtrl .seg-btn').forEach((x) => x.classList.remove('active'));
     b.classList.add('active');
     renderGc();

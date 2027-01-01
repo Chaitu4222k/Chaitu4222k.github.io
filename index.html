@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -180,14 +180,15 @@
                     <div class="seg-row" id="gcDaysCtrl">
                       <button class="seg-btn" type="button" data-d="3">3d Full Body</button>
                       <button class="seg-btn active" type="button" data-d="4">4d Upper/Lower</button>
-                      <button class="seg-btn" type="button" data-d="6">6d PPL</button>
+                      <button class="seg-btn" type="button" data-d="6">5–6d PPL</button>
                     </div>
-                    <span class="pill teal">Click sets to log!</span>
+                    <span class="pill teal">Matches routineService.js</span>
                   </div>
                   <div class="gc-days" id="gcDaysGrid"></div>
+                  <div class="gc-day-note" id="gcDayNote"></div>
                   <div class="set-list" id="gcSetList"></div>
                   <div>
-                    <div class="vol-bar"><span>Session Volume Logged</span><strong id="gcVol">0 / 0 kg</strong></div>
+                    <div class="vol-bar"><span>Exercises Logged (Day)</span><strong id="gcVol">0 / 0</strong></div>
                     <div class="vol-track" style="margin-top:5px;"><div class="vol-fill" id="gcVolFill" style="width:0%"></div></div>
                   </div>
                 </div>
@@ -362,6 +363,6 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>
