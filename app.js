@@ -14,14 +14,12 @@
     toastTimer = setTimeout(() => t.classList.remove('show'), 2100);
   }
 
-  // Theme toggle (defaults to DARK cosmic mode; saves under kc-theme-v5)
-  const savedTheme = localStorage.getItem('kc-theme-v5') || 'dark';
+  // Always default to DARK cosmic mode on page load (toggle switches for current session)
   function applyTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme);
     $('#themeBtn').textContent = theme === 'dark' ? 'Light' : 'Dark';
-    localStorage.setItem('kc-theme-v5', theme);
   }
-  applyTheme(savedTheme);
+  applyTheme('dark');
   $('#themeBtn').addEventListener('click', () => {
     applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
   });
