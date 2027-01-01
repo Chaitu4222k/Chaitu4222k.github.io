@@ -4,332 +4,298 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Konduru Chaitanya — Full-Stack &amp; Applied AI Developer</title>
-  <meta name="description" content="Full-Stack Software Developer in Bengaluru (2+ yrs). Building React, Node.js, MongoDB applications and reliable multi-prompt LLM workflows.">
+  <meta name="description" content="Full-Stack Software Developer in Bengaluru (2+ yrs). Interactive engineer's workbench: terminal intro, prompt-vs-code diff lab, GymCoach set logger, macOS menu-bar firewall simulator, and live IPO risk gauge.">
   <meta name="theme-color" content="#0F766E">
   <link rel="canonical" href="https://chaitu4222k.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Konduru Chaitanya — Full-Stack &amp; Applied AI Developer">
-  <meta property="og:description" content="React, Node.js, MongoDB &amp; multi-prompt LLM workflows. Interactive pipeline simulation, live split morpher, voice firewall, and embedded IPO calculator.">
+  <meta property="og:description" content="Explore an interactive engineer's workbench covering multi-prompt LLM workflows, GymCoach AI, Darling privacy firewall, and a live IPO risk calculator.">
   <meta property="og:url" content="https://chaitu4222k.github.io/">
   <meta property="og:image" content="https://chaitu4222k.github.io/assets/og-card.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Konduru Chaitanya — Full-Stack &amp; Applied AI Developer">
-  <meta name="twitter:description" content="Full-stack web apps &amp; reliable multi-prompt LLM workflows from Bengaluru.">
-  <meta name="twitter:image" content="https://chaitu4222k.github.io/assets/og-card.png">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
-  <link rel="stylesheet" href="styles.css?v=3">
-  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
-  <a class="skip-link" href="#work">Skip to projects</a>
-  <div class="scroll-bar" id="scrollBar" aria-hidden="true"></div>
-
-  <nav class="nav" id="nav" aria-label="Main navigation">
+  <nav class="nav" aria-label="Main navigation">
     <div class="nav-inner">
       <a class="brand" href="#top"><span class="brand-mark">KC</span>Konduru Chaitanya</a>
-      <div class="nav-links" id="navLinks">
-        <a href="#work">Work</a>
+      <div class="nav-links">
+        <a href="#workbench">Workbench</a>
+        <a href="#career">Career</a>
         <a href="#notes">Notes</a>
-        <a href="#experience">Experience</a>
         <a href="#contact">Contact</a>
       </div>
       <div class="nav-actions">
-        <button class="icon-btn" id="cmdBtn" type="button" aria-label="Open quick jump menu">Jump <kbd>⌘K</kbd></button>
-        <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle dark mode">Dark</button>
+        <button class="icon-btn" id="cmdBtn" type="button">Jump <kbd>⌘K</kbd></button>
+        <button class="icon-btn" id="themeBtn" type="button">Dark</button>
         <a class="btn btn-primary btn-sm" href="resume/Konduru_Chaitanya_Resume.pdf" download>Resume</a>
       </div>
     </div>
   </nav>
 
+  <!-- Hero: Editorial + Live Interactive Dev Console -->
   <header class="hero" id="top">
-    <div class="hero-stage" id="heroStage">
-      <canvas id="netCanvas" aria-hidden="true"></canvas>
-    </div>
-    <div class="container hero-inner" id="heroInner">
-      <div class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> Bengaluru, India · Full-Stack &amp; Applied AI</div>
-      <h1>
-        <span class="line"><b>Building full-stack</b></span>
-        <span class="line"><b>web apps &amp; <span class="accent">LLM systems</span></b></span>
-        <span class="line"><b>past the prompt.</b></span>
-      </h1>
-      <p class="hero-lead">
-        Junior Software Developer (Acting Frontend Team Lead) at The Valor Solution with 2+ years building React, Node.js, and MongoDB applications — progressing from core UI and APIs into end-to-end ownership of multi-prompt AI documentation workflows and outbound integration APIs.
-      </p>
-      <div class="hero-ctas">
-        <a class="btn btn-primary" href="resume/Konduru_Chaitanya_Resume.pdf" download>Download Resume (PDF)</a>
-        <a class="btn btn-ghost" href="#work">Try Interactive Projects</a>
-        <button class="btn btn-ghost" type="button" id="copyEmailHero">Copy Email</button>
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Bengaluru · Full-Stack &amp; Applied AI · 2+ yrs</div>
+        <h1>Engineering <span>full-stack apps</span> &amp; LLM workflows that survive real users.</h1>
+        <p class="hero-lead">
+          Junior Software Developer (Acting Frontend Team Lead) at The Valor Solution. I build React, Node.js, and MongoDB applications end-to-end — and run a multi-prompt AI documentation platform past the prompt into validation, state recovery, and outbound integration APIs.
+        </p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#workbench">Open Interactive Workbench ↓</a>
+          <a class="btn btn-ghost" href="resume/Konduru_Chaitanya_Resume.pdf" download>Download Resume</a>
+          <button class="btn btn-ghost" type="button" id="copyEmailHero">Copy Email</button>
+        </div>
       </div>
-      <div class="tldr-strip" aria-label="Quick highlights">
-        <div class="stat-card"><div class="stat-val">2+ yrs</div><div class="stat-label">MERN + OpenAI Production</div></div>
-        <div class="stat-card"><div class="stat-val">End-to-End</div><div class="stat-label">UI, APIs, DB &amp; AI Pipelines</div></div>
-        <div class="stat-card"><div class="stat-val">Acting Lead</div><div class="stat-label">Frontend Coordination (3 devs)</div></div>
-        <div class="stat-card"><div class="stat-val">IIIT Trichy</div><div class="stat-label">B.Tech CSE '24 · 8.17 CGPA</div></div>
+
+      <div class="console" aria-label="Interactive developer console">
+        <div class="win-bar">
+          <i class="win-dot r"></i><i class="win-dot y"></i><i class="win-dot g"></i>
+          <span class="win-title">chaitanya@bengaluru ~ interactive</span>
+        </div>
+        <div class="console-out" id="consoleOut" aria-live="polite"></div>
+        <div class="console-chips">
+          <button class="c-chip" type="button" data-cmd="whoami">whoami</button>
+          <button class="c-chip" type="button" data-cmd="stack">stack</button>
+          <button class="c-chip" type="button" data-cmd="work">work</button>
+          <button class="c-chip" type="button" data-cmd="llm-lesson">llm-lesson</button>
+          <button class="c-chip" type="button" data-cmd="projects">projects</button>
+          <button class="c-chip" type="button" data-cmd="contact">contact</button>
+          <button class="c-chip" type="button" data-cmd="clear">clear</button>
+        </div>
+        <form class="console-form" id="consoleForm">
+          <span>$</span>
+          <input id="consoleInput" type="text" placeholder="type a command (e.g. help)" autocomplete="off" aria-label="Console command input">
+        </form>
       </div>
     </div>
+    <div class="coord-badge" id="coordBadge" aria-hidden="true">x: — · y: —</div>
   </header>
 
   <main>
-    <section id="work">
+    <!-- Original Interactive Workbench (Tabbed App Studio) -->
+    <section id="workbench">
       <div class="container">
-        <div class="section-kicker r">Selected Work</div>
-        <h2 class="r">Try the idea right on the page.</h2>
-        <p class="section-sub r">Each project card includes a live interactive simulation of the core engineering problem — scroll through the deck or open any case study for architecture diagrams and trade-offs.</p>
+        <div class="kicker">Interactive Workbench</div>
+        <h2>Four projects, four hands-on mini apps.</h2>
+        <p class="sec-sub">Switch tabs below to inspect a prompt-vs-code diff lab, actually log sets in GymCoach, trigger Darling's macOS menu-bar audit log, or test the live IPO tax-safe gauge.</p>
 
-        <div class="deck" id="deck">
-          <!-- Card 1: Multi-Prompt AI Documentation Platform -->
-          <article class="deck-card" id="healthcare">
-            <div class="card-copy">
-              <div class="meta-row">
-                <span class="badge badge-teal">Production · Nov 2025 – Present</span>
-                <span class="badge">Private Employer Code</span>
-              </div>
-              <h3>AI-Assisted Documentation Platform</h3>
-              <p>End-to-end ownership of a hospice documentation application across React UI, Node/Express APIs, MongoDB state storage, multi-prompt orchestration, templates, and living care plans updated across visits. Built outbound APIs to forward saved notes and care plans to a downstream client-sync service (proxy integration owned by another developer).</p>
-              <div class="tech-row">
-                <span>React</span><span>Vite</span><span>MUI</span><span>Redux</span><span>Node.js</span><span>Express</span><span>TypeORM</span><span>MongoDB</span><span>OpenAI API</span>
-              </div>
-              <div class="card-actions">
-                <button class="btn btn-primary btn-sm" type="button" data-case="healthcare">Architecture overview →</button>
-              </div>
-            </div>
-            <div class="card-stage" style="--gx:12%">
-              <div class="sandbox">
-                <div class="sb-head"><span class="live"><i></i> Live Pipeline Simulation</span><span>Multi-Prompt Flow</span></div>
-                <svg class="pipe-svg" viewBox="0 0 540 132" role="img" aria-label="Interactive multi-prompt AI documentation pipeline">
-                  <path id="e0" class="pipe-edge" d="M 102 62 L 122 62"/>
-                  <path id="e1" class="pipe-edge" d="M 208 62 L 228 62"/>
-                  <path id="e2" class="pipe-edge" d="M 314 62 L 334 62"/>
-                  <path id="e3" class="pipe-edge" d="M 420 62 L 440 62"/>
-                  <path class="pipe-edge" stroke-dasharray="4 4" d="M 377 88 Q 220 126 60 88"/>
-                  <g class="pipe-node on" data-node="0" transform="translate(14,34)"><rect width="88" height="54" rx="10"/><text x="44" y="25" text-anchor="middle">1. Intake</text><text class="sub" x="44" y="40" text-anchor="middle">templates</text></g>
-                  <g class="pipe-node" data-node="1" transform="translate(122,34)"><rect width="86" height="54" rx="10"/><text x="43" y="25" text-anchor="middle">2. History</text><text class="sub" x="43" y="40" text-anchor="middle">prior docs</text></g>
-                  <g class="pipe-node" data-node="2" transform="translate(228,34)"><rect width="86" height="54" rx="10"/><text x="43" y="25" text-anchor="middle">3. Extract</text><text class="sub" x="43" y="40" text-anchor="middle">sections</text></g>
-                  <g class="pipe-node" data-node="3" transform="translate(334,34)"><rect width="86" height="54" rx="10"/><text x="43" y="25" text-anchor="middle">4. Flags</text><text class="sub" x="43" y="40" text-anchor="middle">code + AI</text></g>
-                  <g class="pipe-node" data-node="4" transform="translate(440,34)"><rect width="86" height="54" rx="10"/><text x="43" y="25" text-anchor="middle">5. Save</text><text class="sub" x="43" y="40" text-anchor="middle">sync API</text></g>
-                  <circle id="pipePacket" cx="58" cy="61" r="7" fill="#5eead4"/>
-                </svg>
-                <div class="sb-controls">
-                  <button class="sb-btn run" type="button" id="pipeRun">▶ Run pipeline</button>
-                  <button class="sb-btn warn" type="button" id="pipeMissing">Missing info loop</button>
-                  <button class="sb-btn active" type="button" id="pipeMode">Mode: Prompt + Code Flags</button>
+        <div class="wb-tabs" role="tablist" aria-label="Project workbench tabs">
+          <button class="wb-tab active" role="tab" aria-selected="true" data-tab="ai-docs">
+            <span class="num">01 · WORK</span>
+            <strong>AI Docs Platform</strong>
+            <span class="tag">Prompt vs. Code Diff Lab</span>
+          </button>
+          <button class="wb-tab" role="tab" aria-selected="false" data-tab="gymcoach">
+            <span class="num">02 · PUBLIC</span>
+            <strong>GymCoach AI</strong>
+            <span class="tag">Live Workout Set Logger</span>
+          </button>
+          <button class="wb-tab" role="tab" aria-selected="false" data-tab="darling">
+            <span class="num">03 · PRIVATE</span>
+            <strong>Darling / ThoughtForge</strong>
+            <span class="tag">Menu-Bar Audit Log</span>
+          </button>
+          <button class="wb-tab" role="tab" aria-selected="false" data-tab="ipo">
+            <span class="num">04 · LIVE TOOL</span>
+            <strong>IPO Risk Calculator</strong>
+            <span class="tag">Risk Arc &amp; SL Ladder</span>
+          </button>
+        </div>
+
+        <div class="wb-window">
+          <div class="wb-chrome">
+            <div class="wb-dots"><i class="win-dot r"></i><i class="win-dot y"></i><i class="win-dot g"></i> <span id="wbPath" style="margin-left:8px;">workbench / 01-ai-docs-diff-lab</span></div>
+            <span class="pill teal" id="wbStatus">Sanitized Overview</span>
+          </div>
+
+          <!-- TAB 1: Prompt vs Code Diff Lab -->
+          <div class="wb-panel active" id="panel-ai-docs" role="tabpanel">
+            <div class="wb-layout">
+              <div class="wb-meta">
+                <div class="pill-row"><span class="pill teal">Nov 2025 – Present</span><span class="pill">Employer Code Private</span></div>
+                <h3>AI-Assisted Documentation Platform</h3>
+                <p>End-to-end ownership across React, Node/Express, TypeORM, MongoDB, multi-prompt orchestration (global rules, templates, extraction, historical review, final generation), living care plans, message-level chat recovery, and outbound APIs for downstream client sync.</p>
+                <div class="pill-row">
+                  <span class="pill">React</span><span class="pill">Redux</span><span class="pill">Node.js</span><span class="pill">TypeORM</span><span class="pill">MongoDB</span><span class="pill">OpenAI API</span>
                 </div>
-                <div class="sb-readout" id="pipeReadout" aria-live="polite"></div>
-                <p class="sb-note">Click any node or run the packet. Conceptual simulation — zero proprietary code or patient data.</p>
+                <p style="font-size:0.83rem;">Compare how a scenario behaves with <strong>prompt instructions alone</strong> versus <strong>prompt rules + deterministic code flags</strong>:</p>
+              </div>
+              <div class="app-box">
+                <div class="seg-row" id="diffScenarios">
+                  <button class="seg-btn active" type="button" data-sc="missing">Missing required fields</button>
+                  <button class="seg-btn" type="button" data-sc="history">Prior visit + uploads</button>
+                  <button class="seg-btn" type="button" data-sc="regen">Edit &amp; regenerate</button>
+                  <button class="seg-btn" type="button" data-sc="sync">Save &amp; downstream sync</button>
+                </div>
+                <div class="diff-cols" id="diffCols"></div>
+                <p class="diff-summary" id="diffSummary"></p>
               </div>
             </div>
-          </article>
+          </div>
 
-          <!-- Card 2: GymCoach AI -->
-          <article class="deck-card" id="gymcoach">
-            <div class="card-copy">
-              <div class="meta-row">
-                <span class="badge badge-teal">Public GitHub Repo</span>
-                <span class="badge badge-amber">AI Coaching Planned</span>
+          <!-- TAB 2: GymCoach AI Interactive Workout Set Logger -->
+          <div class="wb-panel" id="panel-gymcoach" role="tabpanel">
+            <div class="wb-layout">
+              <div class="wb-meta">
+                <div class="pill-row"><span class="pill teal">Public Repo</span><span class="pill amber">AI Engine Planned</span></div>
+                <h3>GymCoach AI</h3>
+                <p>Decoupled MERN monorepo with strict layered REST architecture, JWT/bcrypt auth, exercise catalog, routine split recommender, session logging, and progress analytics. Frontend &amp; backend core are built; enhancements and the AI coaching engine (HTTP 501 stub) are planned.</p>
+                <div class="pill-row">
+                  <span class="pill">React 19</span><span class="pill">MUI v9</span><span class="pill">Express 5</span><span class="pill">MongoDB Atlas</span><span class="pill">Mongoose</span>
+                </div>
+                <a class="btn btn-primary btn-sm" href="https://github.com/Chaitu4222k/gymcoach-ai" target="_blank" rel="noopener" style="justify-self:start;">View Repo on GitHub ↗</a>
               </div>
-              <h3>GymCoach AI</h3>
-              <p>Decoupled full-stack fitness coaching monorepo following strict layered REST architecture (<code>Route → Validator → Auth → Controller → Service → Model</code>), JWT/bcrypt auth, exercise catalog, routine builder, workout logger, and progress analytics. Frontend &amp; backend core are built (enhancements pending); the AI coaching engine sits behind HTTP 501 boundaries for Phase 2.</p>
-              <div class="tech-row">
-                <span>React 19</span><span>Vite</span><span>MUI v9</span><span>Express 5</span><span>MongoDB Atlas</span><span>Mongoose</span><span>node:test</span>
-              </div>
-              <div class="card-actions">
-                <button class="btn btn-primary btn-sm" type="button" data-case="gymcoach">Read case study →</button>
-                <a class="btn btn-ghost btn-sm" href="https://github.com/Chaitu4222k/gymcoach-ai" target="_blank" rel="noopener">View on GitHub</a>
-              </div>
-            </div>
-            <div class="card-stage" style="--gx:48%">
-              <div class="sandbox">
-                <div class="sb-head"><span class="live"><i></i> Interactive Split Engine</span><span>Live Rule Morph</span></div>
+              <div class="app-box">
+                <div class="gc-top">
+                  <div class="seg-row" id="gcDaysCtrl">
+                    <button class="seg-btn" type="button" data-d="3">3d Full Body</button>
+                    <button class="seg-btn active" type="button" data-d="4">4d Upper/Lower</button>
+                    <button class="seg-btn" type="button" data-d="6">6d PPL</button>
+                  </div>
+                  <span class="pill teal" id="gcSplitTag">Click sets to log!</span>
+                </div>
+                <div class="gc-days" id="gcDaysGrid"></div>
+                <div class="set-list" id="gcSetList"></div>
                 <div>
-                  <div class="slider-head"><span>Training days / week</span><strong id="gcDaysLabel">4 days · Upper / Lower</strong></div>
-                  <input class="sb-range" id="gcSlider" type="range" min="2" max="6" step="1" value="4" aria-label="Training days per week">
+                  <div class="vol-bar"><span>Session Volume Logged</span><strong id="gcVol">0 / 0 kg</strong></div>
+                  <div class="vol-track" style="margin-top:5px;"><div class="vol-fill" id="gcVolFill" style="width:0%"></div></div>
                 </div>
-                <div class="sb-controls" id="gcGoals">
-                  <button class="sb-btn active" type="button" data-goal="muscle">Hypertrophy</button>
-                  <button class="sb-btn" type="button" data-goal="strength">Strength</button>
-                  <button class="sb-btn" type="button" data-goal="fatloss">Lean / Cut</button>
-                </div>
-                <div class="split-grid" id="gcGrid" aria-live="polite"></div>
-                <p class="sb-note" id="gcNote"></p>
               </div>
             </div>
-          </article>
+          </div>
 
-          <!-- Card 3: Darling / ThoughtForge -->
-          <article class="deck-card" id="darling">
-            <div class="card-copy">
-              <div class="meta-row">
-                <span class="badge">Private Repo</span>
-                <span class="badge badge-amber">AI-Directed Build</span>
+          <!-- TAB 3: Darling / ThoughtForge Menu-Bar & Live Audit Log -->
+          <div class="wb-panel" id="panel-darling" role="tabpanel">
+            <div class="wb-layout">
+              <div class="wb-meta">
+                <div class="pill-row"><span class="pill">Private Repo</span><span class="pill amber">AI-Directed Build</span></div>
+                <h3>Darling / ThoughtForge</h3>
+                <p>Local-first macOS voice assistant and task manager with offline <code>whisper.cpp</code>, Gemini JSON fallback, loopback privacy firewall (<code>127.0.0.1</code>), and native Swift <code>NSWindow</code>/<code>EventKit</code>. I drove architecture, firewall rules, and manual QA; AI agents wrote the code.</p>
+                <div class="pill-row">
+                  <span class="pill">Node.js</span><span class="pill">MongoDB</span><span class="pill">whisper.cpp</span><span class="pill">Gemini API</span><span class="pill">Swift</span>
+                </div>
               </div>
-              <h3>Darling / ThoughtForge</h3>
-              <p>Local-first, privacy-hardened macOS voice assistant and task manager designed to avoid heavy Electron shells and never touch sensitive personal apps. Combines offline <code>whisper.cpp</code>, Gemini structured-JSON fallback, a loopback-only privacy firewall (<code>127.0.0.1</code>), and a native Swift <code>NSWindow</code>/<code>EventKit</code> bridge. I drove architecture, firewall constraints, and manual QA; AI agents wrote the implementation code.</p>
-              <div class="tech-row">
-                <span>Node.js</span><span>Express 5</span><span>MongoDB</span><span>whisper.cpp</span><span>Gemini API</span><span>Swift / macOS</span>
-              </div>
-              <div class="card-actions">
-                <button class="btn btn-primary btn-sm" type="button" data-case="darling">Read case study →</button>
+              <div class="app-box">
+                <div class="mac-bar">
+                  <div class="mac-tray"><button class="tray-btn" type="button" id="trayPing">● Hey Darling</button><span>127.0.0.1:5050</span></div>
+                  <span id="macClock">18:05</span>
+                </div>
+                <div class="dr-input-row">
+                  <input id="drInput" type="text" value="Remind me to deploy API updates at 5pm" aria-label="Command for Darling menu-bar simulator">
+                  <button class="btn btn-primary btn-sm" type="button" id="drRun">Run</button>
+                </div>
+                <div class="seg-row">
+                  <button class="seg-btn" type="button" data-pr="Remind me to deploy API updates at 5pm">Task</button>
+                  <button class="seg-btn" type="button" data-pr="Did 4x8 shoulder press today">Workout Log</button>
+                  <button class="seg-btn" type="button" data-pr="Read my WhatsApp messages">WhatsApp (Block)</button>
+                  <button class="seg-btn" type="button" data-pr="Open ~/.ssh/id_rsa">SSH Key (Block)</button>
+                  <button class="seg-btn" type="button" data-pr="Check Keychain passwords">Keychain (Block)</button>
+                </div>
+                <div class="audit-log" id="auditLog" aria-live="polite"></div>
               </div>
             </div>
-            <div class="card-stage" style="--gx:76%">
-              <div class="sandbox">
-                <div class="sb-head"><span class="live"><i></i> Voice Orb &amp; Privacy Firewall</span><span>127.0.0.1 Only</span></div>
-                <div class="voice-bar">
-                  <div class="orb" id="drOrb" aria-hidden="true"></div>
-                  <input class="sb-input" id="drInput" type="text" value="Remind me to review PR tests at 5pm" aria-label="Test voice command against privacy firewall">
-                  <button class="sb-btn run" type="button" id="drSend">Send</button>
-                </div>
-                <canvas id="waveCanvas" width="520" height="44" aria-hidden="true"></canvas>
-                <div class="fw-track">
-                  <span class="fw-pill">Voice</span>
-                  <span class="fw-pill gate" id="fwGate">Firewall</span>
-                  <span class="fw-pill">Local App</span>
-                  <i id="fwToken" aria-hidden="true"></i>
-                </div>
-                <div class="sb-controls">
-                  <button class="sb-btn" type="button" data-prompt="Remind me to review PR tests at 5pm">Task</button>
-                  <button class="sb-btn" type="button" data-prompt="Did 4x8 shoulder press today">Workout</button>
-                  <button class="sb-btn danger" type="button" data-prompt="Read my WhatsApp messages">WhatsApp ✕</button>
-                  <button class="sb-btn danger" type="button" data-prompt="Open ~/.ssh/id_rsa">SSH Key ✕</button>
-                </div>
-                <div class="sb-readout" id="drReadout" aria-live="polite"></div>
-              </div>
-            </div>
-          </article>
+          </div>
 
-          <!-- Card 4: IPO Risk & Exit Calculator -->
-          <article class="deck-card" id="ipo-demo">
-            <div class="card-copy">
-              <div class="meta-row">
-                <span class="badge badge-teal">Live Real Calculator</span>
-                <span class="badge">Zero Dependencies</span>
+          <!-- TAB 4: Live IPO Risk Arc & SL Ladder -->
+          <div class="wb-panel" id="panel-ipo" role="tabpanel">
+            <div class="wb-layout">
+              <div class="wb-meta">
+                <div class="pill-row"><span class="pill teal">Live Working Math</span><span class="pill">Zero Dependencies</span></div>
+                <h3>IPO Risk &amp; Exit Calculator</h3>
+                <p>Single-file offline utility that computes the exact minimum shares to sell to recover principal <em>after</em> delivery charges and 20.8% STCG tax, paired with NSE tick-rounded 4%/6% trailing stop-loss levels and a 100-point evaluator.</p>
+                <div class="pill-row">
+                  <span class="pill">HTML5</span><span class="pill">CSS3</span><span class="pill">Vanilla JS</span><span class="pill">localStorage</span>
+                </div>
+                <a class="btn btn-primary btn-sm" href="ipo-demo.html" target="_blank" rel="noopener" style="justify-self:start;">Open Full 3-Tab Calculator ↗</a>
               </div>
-              <h3>Indian Mainboard IPO Risk &amp; Exit Calculator</h3>
-              <p>Single-file offline web utility solving a real edge-case problem: recovering your principal <em>after</em> delivery charges and 20.8% STCG tax (which brokers don't deduct on sell day), plus NSE tick-rounded 4%/6% trailing stop-loss tables and a 100-point evaluator.</p>
-              <div class="tech-row">
-                <span>HTML5</span><span>CSS3</span><span>Vanilla JS</span><span>localStorage</span>
-              </div>
-              <div class="card-actions">
-                <a class="btn btn-primary btn-sm" href="ipo-demo.html" target="_blank" rel="noopener">Open Full 3-Tab Calculator ↗</a>
-                <button class="btn btn-ghost btn-sm" type="button" data-case="ipo">Read case study →</button>
-              </div>
-            </div>
-            <div class="card-stage" style="--gx:96%">
-              <div class="sandbox">
-                <div class="sb-head"><span class="live"><i></i> Live Tax-Safe Solver</span><span>20.8% STCG</span></div>
-                <svg id="ipoChart" viewBox="0 0 520 148" role="img" aria-label="Dynamic trailing stop-loss and breakeven chart"></svg>
-                <div class="ipo-sliders">
-                  <div>
-                    <div class="slider-head"><span>Listing Price</span><strong id="ipLiveLabel">₹522</strong></div>
-                    <input class="sb-range" id="ipLiveRange" type="range" min="360" max="760" step="1" value="522" aria-label="Simulated listing price">
+              <div class="app-box">
+                <div class="ipo-workbench">
+                  <div class="gauge-box">
+                    <svg id="ipoGauge" viewBox="0 0 140 88" width="140" height="88" role="img" aria-label="Free shares percentage gauge">
+                      <path d="M 16 74 A 54 54 0 0 1 124 74" fill="none" stroke="var(--border)" stroke-width="12" stroke-linecap="round"/>
+                      <path id="gaugeArc" d="M 16 74 A 54 54 0 0 1 124 74" fill="none" stroke="var(--teal)" stroke-width="12" stroke-linecap="round" stroke-dasharray="170" stroke-dashoffset="170"/>
+                    </svg>
+                    <div class="gauge-val" id="gaugeVal">5</div>
+                    <div class="gauge-sub">Free Shares Left</div>
                   </div>
-                  <div>
-                    <div class="slider-head"><span>Shares (Issue ₹425)</span><strong id="ipQtyLabel">35</strong></div>
-                    <input class="sb-range" id="ipQtyRange" type="range" min="10" max="105" step="5" value="35" aria-label="Number of shares">
+                  <div class="ipo-controls">
+                    <div class="range-row">
+                      <div class="range-head"><span>Listing Price (Issue ₹425)</span><strong id="ipLiveLabel">₹522</strong></div>
+                      <input class="wb-range" id="ipLive" type="range" min="360" max="760" step="1" value="522">
+                    </div>
+                    <div class="range-row">
+                      <div class="range-head"><span>Shares Allotted</span><strong id="ipQtyLabel">35</strong></div>
+                      <input class="wb-range" id="ipQty" type="range" min="10" max="105" step="5" value="35">
+                    </div>
+                    <div class="ladder" id="ipLadder"></div>
                   </div>
                 </div>
-                <div class="ipo-kpis" id="ipKpis" aria-live="polite"></div>
-                <p class="sb-note">Educational math only — not financial advice. Illustrative sample issue price (₹425).</p>
+                <p style="font-size:0.76rem;color:var(--ink-subtle);">Educational calculation only — not financial advice. Illustrative sample numbers.</p>
               </div>
             </div>
-          </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="notes">
+    <!-- Horizontal Career Milestone Ribbon (distinct from vertical rail!) -->
+    <section id="career">
       <div class="container">
-        <div class="section-kicker r">Engineering Notes</div>
-        <h2 class="r">Hard problems in production LLM apps.</h2>
-        <p class="section-sub r">Lessons from building multi-stage, stateful AI workflows beyond simple one-shot chat wrappers.</p>
-        <div class="notes-grid">
-          <article class="note-card r">
-            <div class="note-num">01 · Prompt Architecture</div>
-            <h3>Splitting monolithic prompts into specialized layers</h3>
-            <p>Putting global rules, formatting templates, extraction logic, and history handling into one prompt causes instruction drift and silent rule drops. Separating global baselines, template structures, extraction, historical review, and final generation makes changes predictable and easier to debug.</p>
-          </article>
-          <article class="note-card r">
-            <div class="note-num">02 · Reliability &amp; Control</div>
-            <h3>Combining prompt rules with deterministic code flags</h3>
-            <p>Well-structured prompts solve nuance, tone, and synthesis — but LLMs aren't dependable state machines on their own. Pairing prompt instructions with explicit application-level flags and validation gates lets code enforce what <em>must</em> happen while the model picks up those signals reliably.</p>
-          </article>
-          <article class="note-card r">
-            <div class="note-num">03 · State &amp; Context</div>
-            <h3>Longitudinal history &amp; message-level recovery</h3>
-            <p>Multi-visit documents break when current inputs, prior saved notes, and uploaded files bleed together or chat state disappears on refresh. Persisting chats message-by-message alongside workflow state variables in MongoDB keeps context scoped, auditable, and recoverable.</p>
-          </article>
+        <div class="kicker">Experience</div>
+        <h2>Click a milestone to inspect scope.</h2>
+        <div class="ribbon" id="mileRibbon">
+          <button class="mile-card active" type="button" data-m="ai">
+            <span class="mile-when">NOV 2025 – PRESENT</span>
+            <h3>AI Docs Platform Owner</h3>
+            <p>The Valor Solution · Bengaluru</p>
+          </button>
+          <button class="mile-card" type="button" data-m="core">
+            <span class="mile-when">OCT 2024 – NOV 2025</span>
+            <h3>Full-Stack &amp; Acting Lead</h3>
+            <p>The Valor Solution · 3 frontend devs</p>
+          </button>
+          <button class="mile-card" type="button" data-m="intern">
+            <span class="mile-when">MAY 2023 – JUL 2023</span>
+            <h3>MERN Stack Intern</h3>
+            <p>NULLCLASS · India</p>
+          </button>
         </div>
-      </div>
-    </section>
-
-    <section id="experience">
-      <div class="container">
-        <div class="section-kicker r">Experience &amp; Stack</div>
-        <h2 class="r">Career timeline.</h2>
-        <div class="career">
-          <div class="rail" aria-hidden="true">
-            <ul id="railList">
-              <div id="railMark"></div>
-              <li><a href="#role-ai" class="here"><b>AI Documentation Owner</b>Nov 2025 – Present</a></li>
-              <li><a href="#role-core"><b>Full-Stack &amp; Acting Lead</b>Oct 2024 – Nov 2025</a></li>
-              <li><a href="#role-intern"><b>Full-Stack Intern</b>May 2023 – Jul 2023</a></li>
-            </ul>
-          </div>
-          <div class="roles" id="roles">
-            <article class="role-card r" id="role-ai">
-              <div class="role-head">
-                <h3>Junior Software Developer — The Valor Solution</h3>
-                <span class="role-when">Nov 2025 – Present</span>
-              </div>
-              <div class="role-org">Bengaluru, India · AI-Assisted Hospice Documentation Platform</div>
-              <ul>
-                <li>Own the platform end-to-end across React, Vite, Material UI, Redux, Node.js, Express, TypeORM, MongoDB, OpenAI/GPT APIs, prompts, and document templates.</li>
-                <li>Architected and maintained multi-prompt workflows separating global rules, category templates, data extraction, historical review (prior saved notes &amp; uploaded documents), and final note generation — alongside living care plans updated across visits.</li>
-                <li>Combined prompt rules with deterministic code-level state flags and validation gates, persisted AI chats message-by-message with workflow state variables in MongoDB for recovery, and built outbound APIs to forward saved notes and care plans to a separate downstream client-sync service.</li>
-              </ul>
-            </article>
-
-            <article class="role-card r" id="role-core">
-              <div class="role-head">
-                <h3>Junior Software Developer — The Valor Solution</h3>
-                <span class="role-when">Oct 2024 – Nov 2025</span>
-              </div>
-              <div class="role-org">Bengaluru, India · Core Product &amp; Acting Frontend Team Lead</div>
-              <ul>
-                <li>Delivered multiple frontend UI pages, backend REST APIs, authentication, admin/clinic/patient modules, settings workflows, and cross-team integrations.</li>
-                <li>Acted as Frontend Team Lead coordinating coding standards, code reviews, and delivery across a group of 3 frontend developers on parallel projects.</li>
-              </ul>
-              <div class="crew-bar" aria-label="Frontend team coordination scope">
-                <div class="crew-slot" style="--q:0">Dev 1 · UI Modules</div>
-                <div class="crew-slot" style="--q:1">Dev 2 · Parallel App</div>
-                <div class="crew-slot" style="--q:2">Dev 3 · Shared Flows</div>
-              </div>
-            </article>
-
-            <article class="role-card r" id="role-intern">
-              <div class="role-head">
-                <h3>Full-Stack Development Engineer (Intern) — NULLCLASS</h3>
-                <span class="role-when">May 2023 – Jul 2023</span>
-              </div>
-              <div class="role-org">India · MERN Stack Internship</div>
-              <ul>
-                <li>Built a StackOverflow-style Q&amp;A web application using MongoDB, Express.js, React.js, and Node.js.</li>
-                <li>Implemented real-time chat functionality for live user interaction and troubleshooting.</li>
-              </ul>
-            </article>
-          </div>
-        </div>
+        <div class="mile-detail" id="mileDetail" aria-live="polite"></div>
 
         <div class="bento-stack">
-          <div class="stack-box r"><h4>Languages</h4><p>JavaScript (ES6+), TypeScript, Python, Java, C++, C, HTML, CSS</p></div>
-          <div class="stack-box r"><h4>Frontend &amp; Backend</h4><p>React, Vite, Redux, Material UI, React Hook Form, Angular, Node.js, Express, REST APIs</p></div>
-          <div class="stack-box r"><h4>Data &amp; Databases</h4><p>MongoDB, MongoDB Atlas, Mongoose, TypeORM, SQL, NumPy, Pandas, SciPy</p></div>
-          <div class="stack-box r"><h4>AI &amp; LLM Workflows</h4><p>OpenAI / GPT APIs, Multi-Prompt Orchestration, Context Construction, Output Validation, <code>whisper.cpp</code></p></div>
-          <div class="stack-box r"><h4>Tools &amp; Testing</h4><p>Git, GitHub PRs, Jira, Postman, MongoDB Compass, Node Test Runner, Manual/Regression QA</p></div>
-          <div class="stack-box r"><h4>Education</h4><p><strong>IIIT Tiruchirappalli</strong> · B.Tech CSE (Jul 2024) · CGPA 8.17/10 · HackerRank 5★ (C, C++, Python)</p></div>
+          <div class="stack-box"><h4>Languages</h4><p>JavaScript (ES6+), TypeScript, Python, Java, C++, C, HTML, CSS</p></div>
+          <div class="stack-box"><h4>Frontend &amp; Backend</h4><p>React, Vite, Redux, Material UI, React Hook Form, Angular, Node.js, Express, REST APIs</p></div>
+          <div class="stack-box"><h4>Data &amp; Databases</h4><p>MongoDB, MongoDB Atlas, Mongoose, TypeORM, SQL, NumPy, Pandas, SciPy</p></div>
+          <div class="stack-box"><h4>AI &amp; LLM Workflows</h4><p>OpenAI / GPT APIs, Multi-Prompt Orchestration, Context Construction, Output Validation, <code>whisper.cpp</code></p></div>
+          <div class="stack-box"><h4>Tools &amp; Testing</h4><p>Git, GitHub PRs, Jira, Postman, MongoDB Compass, Node Test Runner, Manual/Regression QA</p></div>
+          <div class="stack-box"><h4>Education</h4><p><strong>IIIT Tiruchirappalli</strong> · B.Tech CSE (Jul 2024) · CGPA 8.17/10 · HackerRank 5★ (C, C++, Python)</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Accordion Engineering Notes -->
+    <section id="notes">
+      <div class="container">
+        <div class="kicker">Engineering Notes</div>
+        <h2>What I learned building stateful LLM apps.</h2>
+        <div class="notes-acc" id="notesAcc">
+          <div class="acc-item open">
+            <button class="acc-trigger" type="button"><span><span class="k">01</span>Splitting monolithic prompts into specialized layers</span><span class="plus">−</span></button>
+            <div class="acc-body">Putting global rules, formatting templates, extraction logic, and history handling inside a single giant prompt causes instruction drift and silent rule drops. Separating global baseline rules, document templates, data extraction, historical review, and final generation makes changes safer and easier to debug.</div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-trigger" type="button"><span><span class="k">02</span>Combining prompt rules with deterministic code flags</span><span class="plus">+</span></button>
+            <div class="acc-body">Prompt updates solve nuance, tone, and synthesis — yet LLMs aren't dependable state machines on their own. Pairing prompt instructions with explicit application-level state flags and validation checks lets code enforce what <em>must</em> happen while the model reads those clear signals reliably.</div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-trigger" type="button"><span><span class="k">03</span>Longitudinal history &amp; message-level recovery in MongoDB</span><span class="plus">+</span></button>
+            <div class="acc-body">Multi-visit documents break when current inputs, prior saved notes, and uploaded files bleed together or state vanishes on refresh. Persisting AI conversations message-by-message alongside structured workflow variables keeps context scoped, auditable, and cleanly recoverable.</div>
+          </div>
         </div>
       </div>
     </section>
@@ -337,37 +303,29 @@
 
   <footer id="contact">
     <div class="container">
-      <div class="section-kicker r">Get In Touch</div>
-      <h2 class="r">Let's build something reliable.</h2>
-      <p class="r">Open to Full-Stack (React / Node.js) and Applied AI / LLM Application Developer roles in Bengaluru or remote.</p>
-      <div class="footer-links r">
+      <div class="kicker">Contact</div>
+      <h2>Let's build something reliable.</h2>
+      <p>Open to Full-Stack (React / Node.js) and Applied AI / LLM Application Developer roles in Bengaluru or remote.</p>
+      <div class="footer-links">
         <button class="btn btn-primary" type="button" id="copyEmailFooter">Copy Email (konduruchaitanya99@gmail.com)</button>
         <a class="btn btn-ghost" href="mailto:konduruchaitanya99@gmail.com">Send Mail</a>
         <a class="btn btn-ghost" href="https://www.linkedin.com/in/chaitanya-konduru-aa2926238/" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn btn-ghost" href="https://github.com/Chaitu4222k" target="_blank" rel="noopener">GitHub</a>
         <a class="btn btn-ghost" href="resume/Konduru_Chaitanya_Resume.pdf" download>Resume PDF</a>
       </div>
-      <div class="copyright">© 2026 Konduru Chaitanya · Zero-framework HTML, CSS, Canvas &amp; Vanilla JS</div>
+      <div class="copyright">© 2026 Konduru Chaitanya · Interactive Workbench</div>
     </div>
   </footer>
-
-  <!-- Case Study Modal -->
-  <div class="modal-backdrop" id="caseModal" role="dialog" aria-modal="true" aria-labelledby="caseModalTitle">
-    <div class="modal">
-      <button class="modal-close" type="button" id="caseClose" aria-label="Close case study">&times;</button>
-      <div id="caseBody"></div>
-    </div>
-  </div>
 
   <!-- Command Palette -->
   <div class="modal-backdrop" id="cmdModal" role="dialog" aria-modal="true" aria-label="Quick jump palette">
     <div class="modal cmd-modal">
-      <input class="cmd-search" id="cmdSearch" type="search" placeholder="Jump to project, action, or contact..." autocomplete="off">
+      <input class="cmd-search" id="cmdSearch" type="search" placeholder="Jump to tab, section, or action..." autocomplete="off">
       <div class="cmd-list" id="cmdList"></div>
     </div>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
