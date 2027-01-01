@@ -160,7 +160,18 @@
     }, 900);
 
     const cards = $$('#deck .deck-card');
-    cards.forEach((c, i) => c.style.setProperty('--i', i));
+    cards.forEach((c, i) => {
+      c.style.setProperty('--i', i);
+      c.addEventListener('focusin', (e) => {
+        if (!e.target.matches(':focus-visible') || getComputedStyle(c).position !== 'sticky') return;
+        const r = e.target.getBoundingClientRect();
+        const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+        if (hit && c.contains(hit)) return;
+        const topOffset = $('#deck').getBoundingClientRect().top + scrollY;
+        const sum = cards.slice(0, i).reduce((acc, el) => acc + el.offsetHeight + 36, 0);
+        scrollTo({ top: topOffset + sum - 88, behavior: 'instant' });
+      });
+    });
     const navLinks = $$('#navLinks a');
     const navTargets = navLinks.map((a) => $(a.getAttribute('href')));
     const railLinks = $$('#railList a');
@@ -240,12 +251,34 @@
       const s = STAGES[i];
       setReadout(s.title, s.body, stateClass === 'blocked' ? 'bad' : stateClass === 'flag' ? 'mid' : 'good');
     }
-    function movePacket(x1, x2, y = 61, ms = 420) {
-      packet.setAttribute('opacity', '1');
-      return packet.animate(
-        [{ cx: x1, cy: y, opacity: 1 }, { cx: x2, cy: y, opacity: 1 }],
-        { duration: calm ? 1 : ms, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' }
-      ).finished.catch(() => {});
+    function movePacket(x1, x2, y1 = 61, y2 = 61, ms = 420, curveY = null) {
+      return new Promise((resolve) => {
+        packet.setAttribute('opacity', '1');
+        if (calm) {
+          packet.setAttribute('cx', String(x2));
+          packet.setAttribute('cy', String(y2));
+          return resolve();
+        }
+        const t0 = performance.now();
+        function step(now) {
+          const p = clamp((now - t0) / ms, 0, 1);
+          const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+          let x, y;
+          if (curveY !== null) {
+            const mx = (x1 + x2) / 2;
+            x = (1 - e) * (1 - e) * x1 + 2 * (1 - e) * e * mx + e * e * x2;
+            y = (1 - e) * (1 - e) * y1 + 2 * (1 - e) * e * curveY + e * e * y2;
+          } else {
+            x = x1 + (x2 - x1) * e;
+            y = y1 + (y2 - y1) * e;
+          }
+          packet.setAttribute('cx', x.toFixed(1));
+          packet.setAttribute('cy', y.toFixed(1));
+          if (p < 1) requestAnimationFrame(step);
+          else resolve();
+        }
+        requestAnimationFrame(step);
+      });
     }
 
     async function runPipeline(missing = false) {
@@ -255,12 +288,13 @@
         const isFlagNode = i === 3;
         selectNode(i, isFlagNode && !useFlags ? 'flag' : 'on');
         if (i < STAGES.length - 1) {
-          await movePacket(STAGES[i].x, STAGES[i + 1].x, 61, 460);
+          await movePacket(STAGES[i].x, STAGES[i + 1].x, 61, 61, 440);
+          if (me !== runId) return;
         }
         if (missing && i === 3) {
           selectNode(3, 'blocked');
           setReadout('Blocked at Stage 4 · Missing Info', 'Validation gate stops generation and loops back to Intake to ask for missing details.', 'bad');
-          await movePacket(STAGES[3].x, STAGES[0].x, 108, 620);
+          await movePacket(STAGES[3].x, STAGES[0].x, 88, 88, 700, 134);
           if (me !== runId) return;
           selectNode(0, 'flag');
           setReadout('Looped back to Intake', 'User supplies missing info → pipeline re-runs cleanly with saved chat history intact.', 'mid');
@@ -376,7 +410,7 @@
       };
 
       $('#drReadout').innerHTML = '<span class="k">Inspecting</span>Checking intent against dual-layer privacy firewall…';
-      await move('14%', '46%', 460, '#5eead4');
+      await move('14%', '39%', 460, '#5eead4');
       if (me !== fwRun) return;
       orb.classList.remove('listening');
 
@@ -384,10 +418,10 @@
         orb.classList.add('blocked');
         gate.classList.add('shake');
         $('#drReadout').innerHTML = `<span class="k">Firewall Rejected</span><span class="bad">BLOCKED:</span> restricted target <code>${hit}</code> never left loopback boundary. Logged to audit trail.`;
-        await move('46%', '14%', 380, '#fb7185');
+        await move('39%', '14%', 380, '#fb7185');
       } else {
         gate.classList.add('pass');
-        await move('46%', '86%', 460, '#34d399');
+        await move('61%', '86%', 460, '#34d399');
         if (me !== fwRun) return;
         if (/\b(squat|bench|press|deadlift|curl|workout|sets|reps|cardio)\b/.test(lower)) {
           $('#drReadout').innerHTML = '<span class="k">Routed · fitness_log</span><span class="good">ALLOWED:</span> Word-boundary match avoided false <code>#dev</code> tag from "press". Saved to local workout feed.';

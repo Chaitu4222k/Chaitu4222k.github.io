@@ -414,8 +414,8 @@ h2 {
   70% { transform: translateX(-3px); }
 }
 #fwToken {
-  position: absolute; z-index: 2; left: 12%; top: 50%; width: 14px; height: 14px; margin: -7px;
-  border-radius: 50%; background: #5eead4; box-shadow: 0 0 14px #5eead4; opacity: 0;
+  position: absolute; z-index: 1; left: 14%; top: 50%; width: 12px; height: 12px; margin: -6px;
+  border-radius: 50%; background: #5eead4; box-shadow: 0 0 14px #5eead4; opacity: 0; pointer-events: none;
 }
 
 /* Demo 4: Live IPO Chart + Sliders */
@@ -556,8 +556,8 @@ footer p { color: var(--ink-muted); max-width: 540px; margin: 0 auto 28px; }
 .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
 /* Sticky Deck on Desktop */
-@media (min-width: 1024px) and (min-height: 700px) {
-  .deck-card { position: sticky; top: calc(84px + var(--i, 0) * 14px); min-height: min(560px, calc(100vh - 138px)); }
+@media (min-width: 1024px) and (min-height: 760px) {
+  .deck-card { position: sticky; top: calc(84px + var(--i, 0) * 14px); min-height: min(540px, calc(100vh - 140px)); }
 }
 @media (max-width: 1023px) {
   .deck-card { grid-template-columns: 1fr; }
