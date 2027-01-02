@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=9">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -144,7 +144,7 @@
                 <div class="wb-meta">
                   <div class="pill-row"><span class="pill teal">Nov 2025 – Present</span><span class="pill">Employer Code Private</span></div>
                   <h3>AI-Assisted Documentation Platform</h3>
-                  <p>End-to-end ownership across React, Node/Express, TypeORM, MongoDB, multi-prompt orchestration (global rules, templates, extraction, historical review, final generation), living care plans, message-level chat recovery, and outbound APIs for downstream client sync.</p>
+                  <p>End-to-end ownership across 10 main UI pages, 81 REST APIs, 54 subcategory templates, MongoDB state storage, multi-prompt orchestration, AI prompt caching (up to ~94K reused input tokens/call), living care plans, message-level chat recovery, and outbound save APIs (~10K+ notes generated/year).</p>
                   <div class="pill-row">
                     <span class="pill">React</span><span class="pill">Redux</span><span class="pill">Node.js</span><span class="pill">TypeORM</span><span class="pill">MongoDB</span><span class="pill">OpenAI API</span>
                   </div>
@@ -273,9 +273,31 @@
     <!-- Horizontal Career Milestone Ribbon -->
     <section id="career">
       <div class="container">
-        <div class="kicker rev">Experience</div>
-        <h2 class="rev" style="--d:1">Click a milestone to inspect scope.</h2>
-        <div class="ribbon rev" style="--d:2" id="mileRibbon">
+        <div class="kicker rev">Experience &amp; Scale</div>
+        <h2 class="rev" style="--d:1">Production numbers, then the milestones.</h2>
+        <div class="metrics-strip rev" style="--d:2" id="metricsStrip" aria-label="Production scale highlights">
+          <div class="metric-card tilt-card">
+            <div class="metric-val" data-count="10" data-prefix="~" data-suffix="K+">~10K+</div>
+            <div class="metric-label">Notes Generated / Year</div>
+            <div class="metric-sub">Saved end-to-end in prod</div>
+          </div>
+          <div class="metric-card tilt-card">
+            <div class="metric-val" data-count="54" data-prefix="" data-suffix="">54</div>
+            <div class="metric-label">Subcategory Templates</div>
+            <div class="metric-sub">Multi-prompt workflows</div>
+          </div>
+          <div class="metric-card tilt-card">
+            <div class="metric-val" data-count="81" data-prefix="" data-suffix="">81</div>
+            <div class="metric-label">Backend REST APIs</div>
+            <div class="metric-sub">Across 10 main UI pages</div>
+          </div>
+          <div class="metric-card tilt-card">
+            <div class="metric-val" data-count="94" data-prefix="~" data-suffix="K">~94K</div>
+            <div class="metric-label">Cached Tokens / Call</div>
+            <div class="metric-sub">Shared prompt &amp; template cache</div>
+          </div>
+        </div>
+        <div class="ribbon rev" style="--d:3" id="mileRibbon">
           <button class="mile-card tilt-card active" type="button" data-m="ai">
             <span class="mile-when">NOV 2025 – PRESENT</span>
             <h3>AI Docs Platform Owner</h3>
@@ -363,6 +385,6 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=8"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>

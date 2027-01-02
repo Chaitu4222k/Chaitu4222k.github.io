@@ -432,6 +432,24 @@ h2 {
 .lad-cell .k { font-family: var(--font-mono); font-size: 0.67rem; color: var(--ink-subtle); text-transform: uppercase; }
 .lad-cell .v { font-family: var(--font-mono); font-size: 0.94rem; font-weight: 700; margin-top: 1px; }
 
+/* Impact Metrics Strip */
+.metrics-strip {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 26px 0 22px;
+}
+.metric-card {
+  background: var(--bg-elev); border: 1px solid var(--border); border-radius: 14px;
+  padding: 18px 20px; backdrop-filter: blur(12px);
+}
+.metric-val {
+  font-family: var(--font-display); font-size: clamp(1.7rem, 3vw, 2.25rem);
+  font-weight: 700; letter-spacing: -0.03em; line-height: 1.05;
+  background: linear-gradient(95deg, var(--teal-bright), var(--amber));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  font-variant-numeric: tabular-nums;
+}
+.metric-label { font-size: 0.86rem; font-weight: 600; color: var(--ink); margin-top: 6px; }
+.metric-sub { font-size: 0.74rem; color: var(--ink-subtle); font-family: var(--font-mono); margin-top: 2px; }
+
 /* Horizontal Career Milestone Ribbon */
 .ribbon { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 28px; }
 .mile-card {
@@ -530,7 +548,7 @@ footer p { color: var(--ink-muted); max-width: 500px; margin: 10px auto 24px; }
 
 @media (max-width: 920px) {
   .hero-grid, .wb-layout { grid-template-columns: 1fr; }
-  .wb-tabs { grid-template-columns: repeat(2, 1fr); }
+  .wb-tabs, .metrics-strip { grid-template-columns: repeat(2, 1fr); }
   .ribbon, .bento-stack { grid-template-columns: 1fr; }
   .ipo-workbench { grid-template-columns: 1fr; }
 }

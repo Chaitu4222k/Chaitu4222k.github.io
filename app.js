@@ -212,6 +212,30 @@
     });
   }, 800);
 
+  // Count-up animation when metrics strip enters view
+  let counted = false;
+  const metricsEl = $('#metricsStrip');
+  if (metricsEl && !calm) {
+    new IntersectionObserver(([e], io) => {
+      if (!e.isIntersecting || counted) return;
+      counted = true;
+      io.disconnect();
+      $$('#metricsStrip [data-count]').forEach((el) => {
+        const to = Number(el.dataset.count);
+        const pre = el.dataset.prefix || '';
+        const suf = el.dataset.suffix || '';
+        const t0 = performance.now();
+        const step = (now) => {
+          const p = clamp((now - t0) / 1100, 0, 1);
+          const v = Math.round(to * (1 - Math.pow(1 - p, 3)));
+          el.textContent = pre + v + suf;
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      });
+    }, { threshold: 0.25 }).observe(metricsEl);
+  }
+
   function updateScroll() {
     const dy = scrollY - lastScrollY;
     lastScrollY = scrollY;
@@ -278,7 +302,7 @@
   const CMDS = {
     whoami: 'Konduru Chaitanya — Junior Software Developer (Acting Frontend Team Lead)\nThe Valor Solution · Bengaluru · IIIT Trichy B.Tech CSE \'24 (8.17 CGPA)',
     stack: 'Frontend: React, Vite, Redux, Material UI, React Hook Form, Angular\nBackend:  Node.js, Express, REST APIs, TypeORM, Mongoose\nDB & AI:  MongoDB, SQL, OpenAI APIs, Multi-Prompt Workflows, whisper.cpp',
-    work: 'Oct 2024 – Nov 2025 → Core UI pages, backend APIs, acting lead (3 frontend devs)\nNov 2025 – Present  → End-to-end AI hospice docs platform + outbound sync APIs',
+    work: 'Oct 2024 – Nov 2025 → 10 main UI pages, APIs, acting lead (3 frontend devs)\nNov 2025 – Present  → 54 templates, 81 APIs, ~10K+ notes/yr, ~94K cached tokens/call',
     'llm-lesson': 'Prompts alone solve tone & nuance, NOT reliable state transitions.\nBest results come from combining layered prompts + explicit code-level flags.',
     projects: '01 AI Docs Platform (Work · Prompt Diff Lab)\n02 GymCoach AI (Public MERN repo · Live Set Logger)\n03 Darling / ThoughtForge (Private AI-directed macOS app · Audit Log)\n04 IPO Risk Calculator (Live tool · Risk Gauge)',
     contact: `Email:    ${EMAIL}\nGitHub:   github.com/Chaitu4222k\nLinkedIn: linkedin.com/in/chaitanya-konduru-aa2926238`,
@@ -499,8 +523,9 @@
       title: 'Junior Software Developer — AI Documentation Platform',
       sub: 'The Valor Solution · Bengaluru · Nov 2025 – Present',
       pts: [
-        'Own the hospice documentation application end-to-end across React, Vite, Material UI, Redux, Node.js, Express, TypeORM, MongoDB, OpenAI/GPT APIs, prompts, and document templates.',
-        'Built and maintained multi-prompt workflows separating global rules, category templates, data extraction, historical review (prior saved notes & uploaded documents), and final generation — plus living care plans updated across visits.',
+        'Own the hospice documentation application end-to-end across 10 main UI pages (with sub-tabs, sub-pages & modals), 81 backend REST APIs, React, Vite, Material UI, Redux, Node.js, Express, TypeORM, MongoDB, and OpenAI/GPT APIs.',
+        'Manage 54 subcategory templates and multi-prompt workflows separating global rules, templates, data extraction, historical review (prior saved notes & uploaded documents), and final generation — supporting ~10K+ generated & saved notes/year plus living care plans updated across visits.',
+        'Implemented AI prompt caching for concurrent calls sharing static global prompt/template prefixes — saving up to ~94K repeated input tokens per call.',
         'Combined prompt rules with deterministic code-level state flags, stored AI chats message-by-message in MongoDB for recovery, and wrote outbound APIs to forward saved notes & care plans to a separate downstream sync service.'
       ]
     },
