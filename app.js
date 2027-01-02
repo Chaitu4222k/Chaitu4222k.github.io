@@ -533,7 +533,7 @@
       title: 'Junior Software Developer — Core Product & Acting Frontend Lead',
       sub: 'The Valor Solution · Bengaluru · Oct 2024 – Nov 2025',
       pts: [
-        'Delivered multiple frontend UI pages, backend REST APIs, authentication, admin/clinic/patient modules, settings workflows, and cross-team integrations.',
+        'Delivered multiple frontend UI pages, backend REST APIs, authentication, admin/clinic/patient modules, settings workflows, and cross-team integrations across a backlog of 1,900+ Jira items (320+ user stories, 1,300+ subtasks, 240+ bugs).',
         'Acted as Frontend Team Lead coordinating coding standards, code reviews, and delivery across 3 frontend developers on parallel projects.'
       ]
     },
